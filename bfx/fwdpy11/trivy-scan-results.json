@@ -1,7 +1,7 @@
 {
   "tool": "fwdpy11",
-  "scan_timestamp": "2026-11-01T10:09:26Z",
-  "workflow_run_id": "41291059443",
+  "scan_timestamp": "2026-12-01T20:13:30Z",
+  "workflow_run_id": "46720941779",
   "versions": {
     "0.24.5": {
       "image": "ghcr.io/bundlecore/products/bfx/fwdpy11:0.24.5",
@@ -32,27 +32,40 @@
             "URL": "https://github.com/advisories?query=type%3Areviewed+ecosystem%3Apip"
           },
           "Fingerprint": "sha256:d0a87b4e10b74081a049b4ab737e1ac56e7a2eb7252252ab18b94d1e28ff060d",
-          "Title": "Black: GitHub Action installs unvalidated required-version from pyproject.toml",
-          "Description": "### Summary\n\nThe GitHub Action bundled with Black can read the version from `tool.black.required-version` if `use_pyproject` is set to True. This version is not validated and therefore can be used to execute untrusted code in the context of a victim's repository.\n\n### Details\n\nThis is similar to the previous CVE-2026-31900. The value in `tool.black.required-version` is accepted as the version to be installed by the action without validation.\n\n### Proof of concept\n\nReproduction requires a victim to use Black's GitHub Action with `use_pyproject: true`. The attacker would then issue a PR to the victim's repository with `pyproject.toml` edited so that Black points to a malicious repository.\n\n### Impact\n\nThis is a remote code execution vulnerability impacting users using the GitHub Action bundled with psf/black and using the `use_pyproject: true` setting.",
+          "Title": "black: Black: Arbitrary code execution via unvalidated version specification in GitHub Action",
+          "Description": "Black is the uncompromising Python code formatter. Prior to 26.10.1, the Black GitHub Action with use_pyproject: true accepts tool.black.required-version from pyproject.toml without validating that it is a released Black version specifier. An attacker who can submit a pull request can change that field to a direct reference to attacker-controlled code, causing the workflow to install and execute the code in the victim repository's GitHub Actions context. This issue is fixed in version 26.10.1.",
           "Severity": "HIGH",
+          "CweIDs": [
+            "CWE-829"
+          ],
           "VendorSeverity": {
-            "ghsa": 3
+            "ghsa": 3,
+            "redhat": 3
           },
           "CVSS": {
             "ghsa": {
               "V40Vector": "CVSS:4.0/AV:N/AC:L/AT:N/PR:L/UI:N/VC:H/VI:H/VA:H/SC:N/SI:N/SA:N",
               "V40Score": 8.7
+            },
+            "redhat": {
+              "V3Vector": "CVSS:3.1/AV:N/AC:L/PR:L/UI:N/S:U/C:H/I:H/A:H",
+              "V3Score": 8.8
             }
           },
           "References": [
+            "https://access.redhat.com/security/cve/CVE-2026-114134",
             "https://advisory.echohq.com/cve/CVE-2026-114134",
             "https://github.com/advisories/GHSA-cg8m-r9f2-5wm2",
             "https://github.com/psf/black",
             "https://github.com/psf/black/commit/ac1f71563aeccf73cf13ece00f231d9d6c66a514",
             "https://github.com/psf/black/pull/5510",
             "https://github.com/psf/black/releases/tag/26.10.1",
-            "https://github.com/psf/black/security/advisories/GHSA-cg8m-r9f2-5wm2"
-          ]
+            "https://github.com/psf/black/security/advisories/GHSA-cg8m-r9f2-5wm2",
+            "https://nvd.nist.gov/vuln/detail/CVE-2026-114134",
+            "https://www.cve.org/CVERecord?id=CVE-2026-114134"
+          ],
+          "PublishedDate": "2026-11-05T21:18:36.887Z",
+          "LastModifiedDate": "2026-11-12T22:18:35.61Z"
         },
         {
           "VulnerabilityID": "CVE-2026-32274",
@@ -256,8 +269,8 @@
             }
           },
           "References": [
+            "https://access.redhat.com/errata/RHSA-2025:10407",
             "https://access.redhat.com/errata/RHSA-2025:13578",
-            "https://access.redhat.com/errata/RHSA-2025:9940",
             "https://access.redhat.com/security/cve/CVE-2025-47273",
             "https://advisory.echohq.com/cve/CVE-2025-47273",
             "https://bugzilla.redhat.com/2366982",
@@ -265,7 +278,7 @@
             "https://creativecommons.org/licenses/by/4.0/",
             "https://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-2025-47273",
             "https://errata.almalinux.org/9/ALSA-2025-13578.html",
-            "https://errata.rockylinux.org/RLSA-2025:9940",
+            "https://errata.rockylinux.org/RLSA-2025:10407",
             "https://github.com/pypa/advisory-database/tree/main/vulns/setuptools/PYSEC-2025-49.yaml",
             "https://github.com/pypa/setuptools",
             "https://github.com/pypa/setuptools/blob/6ead555c5fb29bc57fe6105b1bffc163f56fd558/setuptools/package_index.py#L810C1-L825C88",
