@@ -1,11 +1,66 @@
 {
   "tool": "goatools",
-  "scan_timestamp": "2026-11-01T10:14:28Z",
-  "workflow_run_id": "41291059443",
+  "scan_timestamp": "2026-12-01T20:18:29Z",
+  "workflow_run_id": "46720941779",
   "versions": {
     "1.2.3": {
       "image": "ghcr.io/bundlecore/products/bfx/goatools:1.2.3",
       "vulnerabilities": [
+        {
+          "VulnerabilityID": "CVE-2026-109518",
+          "VendorIDs": [
+            "DLA-4880-1"
+          ],
+          "PkgID": "apt@2.6.1",
+          "PkgName": "apt",
+          "PkgIdentifier": {
+            "PURL": "pkg:deb/debian/apt@2.6.1?arch=amd64&distro=debian-12.6",
+            "UID": "c304bc7c6fb509da"
+          },
+          "InstalledVersion": "2.6.1",
+          "FixedVersion": "2.6.2",
+          "Status": "fixed",
+          "Layer": {
+            "Digest": "sha256:e4fff0779e6ddd22366469f08626c3ab1884b5cbe1719b26da238c95f247b305",
+            "DiffID": "sha256:9853575bc4f955c5892dd64187538a6cd02dba6968eba9201854876a7a257034"
+          },
+          "PrimaryURL": "https://avd.aquasec.com/nvd/cve-2026-109518",
+          "DataSource": {
+            "ID": "debian",
+            "Name": "Debian Security Tracker",
+            "URL": "https://salsa.debian.org/security-tracker-team/security-tracker"
+          },
+          "Fingerprint": "sha256:5d08eeaab4bef3656e7e4f81d8f8e63029af58409c44e05b48961ca7d7b3093b",
+          "Title": "apt: apt: Remote code execution via hard link reuse during package download retries",
+          "Description": "On Debian, Ubuntu, and derivative Linux distributions, an on-path attacker who can manipulate the HTTP traffic (including a malicious mirror or proxy) between an APT client and an archive server triggered by a package install can trick the client into installing an attacker-controlled unverified package and achieve remote code execution with root privileges.\n\n\n\nThe vulnerability is caused by the reuse of hard links and requires the client to follow redirects and retry the download of package files. It requires the client to have a non-zero Acquire::Retries configuration setting; the value 3 is the default starting with Debian 12 (bookworm) and Ubuntu 22.04 LTS (Jammy Jellyfish), so older releases are unaffected in a default configuration",
+          "Severity": "HIGH",
+          "CweIDs": [
+            "CWE-62",
+            "CWE-367"
+          ],
+          "VendorSeverity": {
+            "redhat": 3,
+            "ubuntu": 3
+          },
+          "CVSS": {
+            "redhat": {
+              "V3Vector": "CVSS:3.1/AV:N/AC:H/PR:N/UI:N/S:U/C:H/I:H/A:H",
+              "V3Score": 8.1
+            }
+          },
+          "References": [
+            "http://www.openwall.com/lists/oss-security/2026/11/04/12",
+            "https://access.redhat.com/security/cve/CVE-2026-109518",
+            "https://lists.debian.org/debian-lts-announce/2026/11/msg00004.html",
+            "https://lists.debian.org/debian-security-announce/2026/msg00526.html",
+            "https://nvd.nist.gov/vuln/detail/CVE-2026-109518",
+            "https://ubuntu.com/blog/apt-vulnerability-fixes-available",
+            "https://ubuntu.com/security/notices/USN-8996-1",
+            "https://www.cve.org/CVERecord?id=CVE-2026-109518"
+          ],
+          "PublishedDate": "2026-11-04T16:17:33.01Z",
+          "LastModifiedDate": "2026-11-12T20:04:52.377Z"
+        },
         {
           "VulnerabilityID": "CVE-2026-53613",
           "PkgID": "bsdutils@1:2.38.1-5+deb12u1",
@@ -34,7 +89,11 @@
             "CWE-367"
           ],
           "VendorSeverity": {
+            "alma": 3,
+            "azure": 3,
+            "oracle-oval": 3,
             "redhat": 3,
+            "rocky": 3,
             "ubuntu": 2
           },
           "CVSS": {
@@ -44,7 +103,19 @@
             }
           },
           "References": [
+            "https://access.redhat.com/errata/RHSA-2026:96212",
+            "https://access.redhat.com/errata/RHSA-2026:97522",
             "https://access.redhat.com/security/cve/CVE-2026-53613",
+            "https://bugzilla.redhat.com/2494101",
+            "https://bugzilla.redhat.com/2519646",
+            "https://bugzilla.redhat.com/2552551",
+            "https://bugzilla.redhat.com/show_bug.cgi?id=2494101",
+            "https://bugzilla.redhat.com/show_bug.cgi?id=2519646",
+            "https://creativecommons.org/licenses/by/4.0/",
+            "https://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-2026-13595",
+            "https://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-2026-53613",
+            "https://errata.almalinux.org/8/ALSA-2026-96212.html",
+            "https://errata.rockylinux.org/RLSA-2026:97522",
             "https://github.com/util-linux/util-linux/commit/0b010025a0e429bc80355c94db86a843395d49e2",
             "https://github.com/util-linux/util-linux/commit/0d3d55975aa3492c62fd345eac38f41cd166c0b0",
             "https://github.com/util-linux/util-linux/commit/2c773f336134acf016e639abb6f12ba7341fe4b8",
@@ -59,6 +130,8 @@
             "https://github.com/util-linux/util-linux/releases/tag/v2.42.2",
             "https://github.com/util-linux/util-linux/releases/tag/v2.42.4",
             "https://github.com/util-linux/util-linux/security/advisories/GHSA-8gj5-72r3-428g",
+            "https://linux.oracle.com/cve/CVE-2026-53613.html",
+            "https://linux.oracle.com/errata/ELSA-2026-97522.html",
             "https://nvd.nist.gov/vuln/detail/CVE-2026-53613",
             "https://ubuntu.com/security/notices/USN-8702-1",
             "https://www.cve.org/CVERecord?id=CVE-2026-53613"
@@ -94,8 +167,12 @@
             "CWE-190"
           ],
           "VendorSeverity": {
+            "alma": 3,
             "amazon": 3,
+            "azure": 3,
+            "oracle-oval": 3,
             "redhat": 3,
+            "rocky": 3,
             "ubuntu": 2
           },
           "CVSS": {
@@ -105,121 +182,27 @@
             }
           },
           "References": [
+            "https://access.redhat.com/errata/RHSA-2026:98519",
             "https://access.redhat.com/security/cve/CVE-2026-53615",
+            "https://bugzilla.redhat.com/2552551",
+            "https://bugzilla.redhat.com/show_bug.cgi?id=2552551",
+            "https://creativecommons.org/licenses/by/4.0/",
+            "https://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-2026-53615",
+            "https://errata.almalinux.org/9/ALSA-2026-98519.html",
+            "https://errata.rockylinux.org/RLSA-2026:98519",
             "https://github.com/util-linux/util-linux/commit/05c2dbadf34cc74192287f377904afaaf4061623",
             "https://github.com/util-linux/util-linux/commit/a2d858176b609ab5b8535021a3af9cd302d23d31",
             "https://github.com/util-linux/util-linux/commit/e9d544d013267ea86b70ee8ff78abd280e6641af",
             "https://github.com/util-linux/util-linux/releases/tag/v2.41.4",
             "https://github.com/util-linux/util-linux/security/advisories/GHSA-h4rw-gv36-wmp5",
+            "https://linux.oracle.com/cve/CVE-2026-53615.html",
+            "https://linux.oracle.com/errata/ELSA-2026-98630.html",
             "https://nvd.nist.gov/vuln/detail/CVE-2026-53615",
             "https://ubuntu.com/security/notices/USN-8702-1",
             "https://www.cve.org/CVERecord?id=CVE-2026-53615"
           ],
           "PublishedDate": "2026-10-14T16:17:46.07Z",
           "LastModifiedDate": "2026-10-16T16:00:33.533Z"
-        },
-        {
-          "VulnerabilityID": "CVE-2026-76642",
-          "PkgID": "bsdutils@1:2.38.1-5+deb12u1",
-          "PkgName": "bsdutils",
-          "PkgIdentifier": {
-            "PURL": "pkg:deb/debian/bsdutils@2.38.1-5%2Bdeb12u1?arch=amd64&distro=debian-12.6&epoch=1",
-            "UID": "73143e8acf46d509"
-          },
-          "InstalledVersion": "1:2.38.1-5+deb12u1",
-          "Status": "affected",
-          "Layer": {
-            "Digest": "sha256:e4fff0779e6ddd22366469f08626c3ab1884b5cbe1719b26da238c95f247b305",
-            "DiffID": "sha256:9853575bc4f955c5892dd64187538a6cd02dba6968eba9201854876a7a257034"
-          },
-          "PrimaryURL": "https://avd.aquasec.com/nvd/cve-2026-76642",
-          "DataSource": {
-            "ID": "debian",
-            "Name": "Debian Security Tracker",
-            "URL": "https://salsa.debian.org/security-tracker-team/security-tracker"
-          },
-          "Fingerprint": "sha256:c9179c4873c186fda3f948a762491aa9ce554d2d9108d3bf4cda29a333f52807",
-          "Title": "util-linux: util-linux: failed external mount helper still runs privileged X-mount post-hooks",
-          "Description": "util-linux versions through 2.41.5 and 2.42.2 fail to check mount helper exit status before running post-mount hooks, allowing unprivileged users to execute privileged operations on pre-existing filesystems. Attackers can exploit X-mount.idmap or X-mount.owner hooks to clone filesystems with inherited suid bits or modify target inode permissions after a helper fails, achieving privilege escalation.",
-          "Severity": "HIGH",
-          "CweIDs": [
-            "CWE-390"
-          ],
-          "VendorSeverity": {
-            "azure": 2,
-            "photon": 3,
-            "redhat": 3
-          },
-          "CVSS": {
-            "redhat": {
-              "V3Vector": "CVSS:3.1/AV:L/AC:L/PR:L/UI:N/S:U/C:H/I:H/A:H",
-              "V3Score": 7.8
-            }
-          },
-          "References": [
-            "https://access.redhat.com/security/cve/CVE-2026-76642",
-            "https://github.com/util-linux/util-linux",
-            "https://github.com/util-linux/util-linux/blob/v2.42.2/libmount/src/context_mount.c#L476",
-            "https://github.com/util-linux/util-linux/blob/v2.42.2/libmount/src/context_mount.c#L892",
-            "https://github.com/util-linux/util-linux/commit/1d14676ea70003e9f5b2a6a76af0cadb1190411a",
-            "https://github.com/util-linux/util-linux/commit/a15c00a9e545aa8b9cf6ec0f888ff6c7b3eaeedc",
-            "https://github.com/util-linux/util-linux/commit/f57cea130839c0af8dc0525274267ae4cfd66bbf",
-            "https://github.com/util-linux/util-linux/security/advisories/GHSA-m25x-3hj9-m26f",
-            "https://nvd.nist.gov/vuln/detail/CVE-2026-76642",
-            "https://www.cve.org/CVERecord?id=CVE-2026-76642",
-            "https://www.vulncheck.com/advisories/util-linux-libmount-privilege-escalation-via-failed-mount-helper"
-          ],
-          "PublishedDate": "2026-09-03T13:06:08.44Z",
-          "LastModifiedDate": "2026-09-24T20:28:01.78Z"
-        },
-        {
-          "VulnerabilityID": "CVE-2026-78408",
-          "PkgID": "bsdutils@1:2.38.1-5+deb12u1",
-          "PkgName": "bsdutils",
-          "PkgIdentifier": {
-            "PURL": "pkg:deb/debian/bsdutils@2.38.1-5%2Bdeb12u1?arch=amd64&distro=debian-12.6&epoch=1",
-            "UID": "73143e8acf46d509"
-          },
-          "InstalledVersion": "1:2.38.1-5+deb12u1",
-          "Status": "affected",
-          "Layer": {
-            "Digest": "sha256:e4fff0779e6ddd22366469f08626c3ab1884b5cbe1719b26da238c95f247b305",
-            "DiffID": "sha256:9853575bc4f955c5892dd64187538a6cd02dba6968eba9201854876a7a257034"
-          },
-          "PrimaryURL": "https://avd.aquasec.com/nvd/cve-2026-78408",
-          "DataSource": {
-            "ID": "debian",
-            "Name": "Debian Security Tracker",
-            "URL": "https://salsa.debian.org/security-tracker-team/security-tracker"
-          },
-          "Fingerprint": "sha256:c11afc6cb30817bbe670f05fb34486262d8b5744709d04dbe3907e53b942d15a",
-          "Title": "util-linux: util-linux: nsenter --join-cgroup leaks root cgroup migration authority",
-          "Description": "The nsenter --join-cgroup option opens the target cgroup.procs file as root and leaves that file descriptor open across later namespace and credential changes and across execve(). Because the kernel checks later cgroup migrations using the credentials from the original open, a program run in an attacker-controlled target can inherit root's ability to move host processes between cgroups. After a privileged operator uses --join-cgroup against that target, an unprivileged user can migrate and terminate unrelated root processes.",
-          "Severity": "HIGH",
-          "CweIDs": [
-            "CWE-775"
-          ],
-          "VendorSeverity": {
-            "azure": 3,
-            "redhat": 3
-          },
-          "CVSS": {
-            "redhat": {
-              "V3Vector": "CVSS:3.1/AV:L/AC:L/PR:L/UI:R/S:C/C:N/I:H/A:H",
-              "V3Score": 7.9
-            }
-          },
-          "References": [
-            "http://www.openwall.com/lists/oss-security/2026/09/05/2",
-            "https://access.redhat.com/errata/RHSA-2026:63162",
-            "https://access.redhat.com/security/cve/CVE-2026-78408",
-            "https://bugzilla.redhat.com/show_bug.cgi?id=2522497",
-            "https://github.com/util-linux/util-linux/security/advisories/GHSA-55fx-f4gg-cfhj",
-            "https://nvd.nist.gov/vuln/detail/CVE-2026-78408",
-            "https://www.cve.org/CVERecord?id=CVE-2026-78408"
-          ],
-          "PublishedDate": "2026-09-02T16:17:23.687Z",
-          "LastModifiedDate": "2026-10-30T14:17:09.807Z"
         },
         {
           "VulnerabilityID": "CVE-2026-78410",
@@ -250,7 +233,12 @@
           ],
           "VendorSeverity": {
             "azure": 3,
-            "redhat": 3
+            "bottlerocket": 3,
+            "oracle-oval": 3,
+            "photon": 3,
+            "redhat": 3,
+            "rocky": 3,
+            "ubuntu": 2
           },
           "CVSS": {
             "redhat": {
@@ -259,15 +247,41 @@
             }
           },
           "References": [
+            "http://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-2026-78410",
+            "https://access.redhat.com/errata/RHSA-2026:105061",
             "https://access.redhat.com/errata/RHSA-2026:63162",
+            "https://access.redhat.com/errata/RHSA-2026:93461",
+            "https://access.redhat.com/errata/RHSA-2026:95365",
             "https://access.redhat.com/security/cve/CVE-2026-78410",
+            "https://bugzilla.redhat.com/show_bug.cgi?id=2454956",
+            "https://bugzilla.redhat.com/show_bug.cgi?id=2494101",
+            "https://bugzilla.redhat.com/show_bug.cgi?id=2519646",
+            "https://bugzilla.redhat.com/show_bug.cgi?id=2519647",
+            "https://bugzilla.redhat.com/show_bug.cgi?id=2519648",
+            "https://bugzilla.redhat.com/show_bug.cgi?id=2521999",
+            "https://bugzilla.redhat.com/show_bug.cgi?id=2522497",
             "https://bugzilla.redhat.com/show_bug.cgi?id=2522684",
+            "https://bugzilla.redhat.com/show_bug.cgi?id=2552551",
+            "https://creativecommons.org/licenses/by/4.0/",
+            "https://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-2026-13595",
+            "https://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-2026-27456",
+            "https://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-2026-53612",
+            "https://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-2026-53613",
+            "https://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-2026-53614",
+            "https://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-2026-53615",
+            "https://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-2026-76642",
+            "https://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-2026-78408",
+            "https://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-2026-78410",
+            "https://errata.rockylinux.org/RLSA-2026:93461",
+            "https://github.com/bottlerocket-os/bottlerocket-core-kit/blob/develop/advisories/18.0.0/BRSA-ldtjz3bcx3qo.toml",
             "https://github.com/util-linux/util-linux/security/advisories/GHSA-rh77-686x-2f2m",
+            "https://linux.oracle.com/cve/CVE-2026-78410.html",
+            "https://linux.oracle.com/errata/ELSA-2026-93461.html",
             "https://nvd.nist.gov/vuln/detail/CVE-2026-78410",
             "https://www.cve.org/CVERecord?id=CVE-2026-78410"
           ],
           "PublishedDate": "2026-09-02T16:17:23.983Z",
-          "LastModifiedDate": "2026-10-30T14:17:10Z"
+          "LastModifiedDate": "2026-11-30T18:19:58.773Z"
         },
         {
           "VulnerabilityID": "CVE-2025-68973",
@@ -328,7 +342,6 @@
           },
           "References": [
             "http://www.openwall.com/lists/oss-security/2025/12/29/11",
-            "https://access.redhat.com/errata/RHSA-2026:0697",
             "https://access.redhat.com/errata/RHSA-2026:0719",
             "https://access.redhat.com/security/cve/CVE-2025-68973",
             "https://bugzilla.redhat.com/2425966",
@@ -338,7 +351,7 @@
             "https://dev.gnupg.org/T7906",
             "https://dev.gnupg.org/T8001",
             "https://errata.almalinux.org/9/ALSA-2026-0719.html",
-            "https://errata.rockylinux.org/RLSA-2026:0697",
+            "https://errata.rockylinux.org/RLSA-2026:0719",
             "https://github.com/advisories/GHSA-pj23-86ww-f72p",
             "https://github.com/gpg/gnupg/blob/ff30683418695f5d2cc9e6cf8c9418e09378ebe4/g10/armor.c#L1305-L1306",
             "https://github.com/gpg/gnupg/commit/115d138ba599328005c5321c0ef9f00355838ca9",
@@ -421,7 +434,6 @@
             "http://www.openwall.com/lists/oss-security/2026/08/25/1",
             "http://www.openwall.com/lists/oss-security/2026/08/27/2",
             "https://access.redhat.com/errata/RHSA-2026:61623",
-            "https://access.redhat.com/errata/RHSA-2026:61625",
             "https://access.redhat.com/security/cve/CVE-2026-41992",
             "https://bugzilla.redhat.com/2494158",
             "https://bugzilla.redhat.com/show_bug.cgi?id=2494158",
@@ -434,7 +446,7 @@
             "https://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-2026-41991",
             "https://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-2026-41992",
             "https://errata.almalinux.org/9/ALSA-2026-61623.html",
-            "https://errata.rockylinux.org/RLSA-2026:61625",
+            "https://errata.rockylinux.org/RLSA-2026:61623",
             "https://github.com/advisories/GHSA-qxh4-rprf-2mmj",
             "https://linux.oracle.com/cve/CVE-2026-41992.html",
             "https://linux.oracle.com/errata/ELSA-2026-65998-0.html",
@@ -517,7 +529,7 @@
             "https://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-2026-54369",
             "https://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-2026-54370",
             "https://errata.almalinux.org/9/ALSA-2026-42736.html",
-            "https://errata.rockylinux.org/RLSA-2026:42739",
+            "https://errata.rockylinux.org/RLSA-2026:42736",
             "https://linux.oracle.com/cve/CVE-2026-54369.html",
             "https://linux.oracle.com/errata/ELSA-2026-43420.html",
             "https://nvd.nist.gov/vuln/detail/CVE-2026-54369",
@@ -527,6 +539,61 @@
           ],
           "PublishedDate": "2026-06-29T14:16:57.487Z",
           "LastModifiedDate": "2026-10-25T21:10:00.77Z"
+        },
+        {
+          "VulnerabilityID": "CVE-2026-109518",
+          "VendorIDs": [
+            "DLA-4880-1"
+          ],
+          "PkgID": "libapt-pkg6.0@2.6.1",
+          "PkgName": "libapt-pkg6.0",
+          "PkgIdentifier": {
+            "PURL": "pkg:deb/debian/libapt-pkg6.0@2.6.1?arch=amd64&distro=debian-12.6",
+            "UID": "7cf62cf925bc2e5d"
+          },
+          "InstalledVersion": "2.6.1",
+          "FixedVersion": "2.6.2",
+          "Status": "fixed",
+          "Layer": {
+            "Digest": "sha256:e4fff0779e6ddd22366469f08626c3ab1884b5cbe1719b26da238c95f247b305",
+            "DiffID": "sha256:9853575bc4f955c5892dd64187538a6cd02dba6968eba9201854876a7a257034"
+          },
+          "PrimaryURL": "https://avd.aquasec.com/nvd/cve-2026-109518",
+          "DataSource": {
+            "ID": "debian",
+            "Name": "Debian Security Tracker",
+            "URL": "https://salsa.debian.org/security-tracker-team/security-tracker"
+          },
+          "Fingerprint": "sha256:7b3950e96e36bd6d63514858fb4a245f3db6ac19684b9f789e1198c3879175c2",
+          "Title": "apt: apt: Remote code execution via hard link reuse during package download retries",
+          "Description": "On Debian, Ubuntu, and derivative Linux distributions, an on-path attacker who can manipulate the HTTP traffic (including a malicious mirror or proxy) between an APT client and an archive server triggered by a package install can trick the client into installing an attacker-controlled unverified package and achieve remote code execution with root privileges.\n\n\n\nThe vulnerability is caused by the reuse of hard links and requires the client to follow redirects and retry the download of package files. It requires the client to have a non-zero Acquire::Retries configuration setting; the value 3 is the default starting with Debian 12 (bookworm) and Ubuntu 22.04 LTS (Jammy Jellyfish), so older releases are unaffected in a default configuration",
+          "Severity": "HIGH",
+          "CweIDs": [
+            "CWE-62",
+            "CWE-367"
+          ],
+          "VendorSeverity": {
+            "redhat": 3,
+            "ubuntu": 3
+          },
+          "CVSS": {
+            "redhat": {
+              "V3Vector": "CVSS:3.1/AV:N/AC:H/PR:N/UI:N/S:U/C:H/I:H/A:H",
+              "V3Score": 8.1
+            }
+          },
+          "References": [
+            "http://www.openwall.com/lists/oss-security/2026/11/04/12",
+            "https://access.redhat.com/security/cve/CVE-2026-109518",
+            "https://lists.debian.org/debian-lts-announce/2026/11/msg00004.html",
+            "https://lists.debian.org/debian-security-announce/2026/msg00526.html",
+            "https://nvd.nist.gov/vuln/detail/CVE-2026-109518",
+            "https://ubuntu.com/blog/apt-vulnerability-fixes-available",
+            "https://ubuntu.com/security/notices/USN-8996-1",
+            "https://www.cve.org/CVERecord?id=CVE-2026-109518"
+          ],
+          "PublishedDate": "2026-11-04T16:17:33.01Z",
+          "LastModifiedDate": "2026-11-12T20:04:52.377Z"
         },
         {
           "VulnerabilityID": "CVE-2026-53613",
@@ -556,7 +623,11 @@
             "CWE-367"
           ],
           "VendorSeverity": {
+            "alma": 3,
+            "azure": 3,
+            "oracle-oval": 3,
             "redhat": 3,
+            "rocky": 3,
             "ubuntu": 2
           },
           "CVSS": {
@@ -566,7 +637,19 @@
             }
           },
           "References": [
+            "https://access.redhat.com/errata/RHSA-2026:96212",
+            "https://access.redhat.com/errata/RHSA-2026:97522",
             "https://access.redhat.com/security/cve/CVE-2026-53613",
+            "https://bugzilla.redhat.com/2494101",
+            "https://bugzilla.redhat.com/2519646",
+            "https://bugzilla.redhat.com/2552551",
+            "https://bugzilla.redhat.com/show_bug.cgi?id=2494101",
+            "https://bugzilla.redhat.com/show_bug.cgi?id=2519646",
+            "https://creativecommons.org/licenses/by/4.0/",
+            "https://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-2026-13595",
+            "https://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-2026-53613",
+            "https://errata.almalinux.org/8/ALSA-2026-96212.html",
+            "https://errata.rockylinux.org/RLSA-2026:97522",
             "https://github.com/util-linux/util-linux/commit/0b010025a0e429bc80355c94db86a843395d49e2",
             "https://github.com/util-linux/util-linux/commit/0d3d55975aa3492c62fd345eac38f41cd166c0b0",
             "https://github.com/util-linux/util-linux/commit/2c773f336134acf016e639abb6f12ba7341fe4b8",
@@ -581,6 +664,8 @@
             "https://github.com/util-linux/util-linux/releases/tag/v2.42.2",
             "https://github.com/util-linux/util-linux/releases/tag/v2.42.4",
             "https://github.com/util-linux/util-linux/security/advisories/GHSA-8gj5-72r3-428g",
+            "https://linux.oracle.com/cve/CVE-2026-53613.html",
+            "https://linux.oracle.com/errata/ELSA-2026-97522.html",
             "https://nvd.nist.gov/vuln/detail/CVE-2026-53613",
             "https://ubuntu.com/security/notices/USN-8702-1",
             "https://www.cve.org/CVERecord?id=CVE-2026-53613"
@@ -616,8 +701,12 @@
             "CWE-190"
           ],
           "VendorSeverity": {
+            "alma": 3,
             "amazon": 3,
+            "azure": 3,
+            "oracle-oval": 3,
             "redhat": 3,
+            "rocky": 3,
             "ubuntu": 2
           },
           "CVSS": {
@@ -627,121 +716,27 @@
             }
           },
           "References": [
+            "https://access.redhat.com/errata/RHSA-2026:98519",
             "https://access.redhat.com/security/cve/CVE-2026-53615",
+            "https://bugzilla.redhat.com/2552551",
+            "https://bugzilla.redhat.com/show_bug.cgi?id=2552551",
+            "https://creativecommons.org/licenses/by/4.0/",
+            "https://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-2026-53615",
+            "https://errata.almalinux.org/9/ALSA-2026-98519.html",
+            "https://errata.rockylinux.org/RLSA-2026:98519",
             "https://github.com/util-linux/util-linux/commit/05c2dbadf34cc74192287f377904afaaf4061623",
             "https://github.com/util-linux/util-linux/commit/a2d858176b609ab5b8535021a3af9cd302d23d31",
             "https://github.com/util-linux/util-linux/commit/e9d544d013267ea86b70ee8ff78abd280e6641af",
             "https://github.com/util-linux/util-linux/releases/tag/v2.41.4",
             "https://github.com/util-linux/util-linux/security/advisories/GHSA-h4rw-gv36-wmp5",
+            "https://linux.oracle.com/cve/CVE-2026-53615.html",
+            "https://linux.oracle.com/errata/ELSA-2026-98630.html",
             "https://nvd.nist.gov/vuln/detail/CVE-2026-53615",
             "https://ubuntu.com/security/notices/USN-8702-1",
             "https://www.cve.org/CVERecord?id=CVE-2026-53615"
           ],
           "PublishedDate": "2026-10-14T16:17:46.07Z",
           "LastModifiedDate": "2026-10-16T16:00:33.533Z"
-        },
-        {
-          "VulnerabilityID": "CVE-2026-76642",
-          "PkgID": "libblkid1@2.38.1-5+deb12u1",
-          "PkgName": "libblkid1",
-          "PkgIdentifier": {
-            "PURL": "pkg:deb/debian/libblkid1@2.38.1-5%2Bdeb12u1?arch=amd64&distro=debian-12.6",
-            "UID": "8cbdce7fbeacc2c0"
-          },
-          "InstalledVersion": "2.38.1-5+deb12u1",
-          "Status": "affected",
-          "Layer": {
-            "Digest": "sha256:e4fff0779e6ddd22366469f08626c3ab1884b5cbe1719b26da238c95f247b305",
-            "DiffID": "sha256:9853575bc4f955c5892dd64187538a6cd02dba6968eba9201854876a7a257034"
-          },
-          "PrimaryURL": "https://avd.aquasec.com/nvd/cve-2026-76642",
-          "DataSource": {
-            "ID": "debian",
-            "Name": "Debian Security Tracker",
-            "URL": "https://salsa.debian.org/security-tracker-team/security-tracker"
-          },
-          "Fingerprint": "sha256:85f8f1f444e40f69ef52b594863f9d3071d6a40c0dadce21e60ccf467cfe7f2e",
-          "Title": "util-linux: util-linux: failed external mount helper still runs privileged X-mount post-hooks",
-          "Description": "util-linux versions through 2.41.5 and 2.42.2 fail to check mount helper exit status before running post-mount hooks, allowing unprivileged users to execute privileged operations on pre-existing filesystems. Attackers can exploit X-mount.idmap or X-mount.owner hooks to clone filesystems with inherited suid bits or modify target inode permissions after a helper fails, achieving privilege escalation.",
-          "Severity": "HIGH",
-          "CweIDs": [
-            "CWE-390"
-          ],
-          "VendorSeverity": {
-            "azure": 2,
-            "photon": 3,
-            "redhat": 3
-          },
-          "CVSS": {
-            "redhat": {
-              "V3Vector": "CVSS:3.1/AV:L/AC:L/PR:L/UI:N/S:U/C:H/I:H/A:H",
-              "V3Score": 7.8
-            }
-          },
-          "References": [
-            "https://access.redhat.com/security/cve/CVE-2026-76642",
-            "https://github.com/util-linux/util-linux",
-            "https://github.com/util-linux/util-linux/blob/v2.42.2/libmount/src/context_mount.c#L476",
-            "https://github.com/util-linux/util-linux/blob/v2.42.2/libmount/src/context_mount.c#L892",
-            "https://github.com/util-linux/util-linux/commit/1d14676ea70003e9f5b2a6a76af0cadb1190411a",
-            "https://github.com/util-linux/util-linux/commit/a15c00a9e545aa8b9cf6ec0f888ff6c7b3eaeedc",
-            "https://github.com/util-linux/util-linux/commit/f57cea130839c0af8dc0525274267ae4cfd66bbf",
-            "https://github.com/util-linux/util-linux/security/advisories/GHSA-m25x-3hj9-m26f",
-            "https://nvd.nist.gov/vuln/detail/CVE-2026-76642",
-            "https://www.cve.org/CVERecord?id=CVE-2026-76642",
-            "https://www.vulncheck.com/advisories/util-linux-libmount-privilege-escalation-via-failed-mount-helper"
-          ],
-          "PublishedDate": "2026-09-03T13:06:08.44Z",
-          "LastModifiedDate": "2026-09-24T20:28:01.78Z"
-        },
-        {
-          "VulnerabilityID": "CVE-2026-78408",
-          "PkgID": "libblkid1@2.38.1-5+deb12u1",
-          "PkgName": "libblkid1",
-          "PkgIdentifier": {
-            "PURL": "pkg:deb/debian/libblkid1@2.38.1-5%2Bdeb12u1?arch=amd64&distro=debian-12.6",
-            "UID": "8cbdce7fbeacc2c0"
-          },
-          "InstalledVersion": "2.38.1-5+deb12u1",
-          "Status": "affected",
-          "Layer": {
-            "Digest": "sha256:e4fff0779e6ddd22366469f08626c3ab1884b5cbe1719b26da238c95f247b305",
-            "DiffID": "sha256:9853575bc4f955c5892dd64187538a6cd02dba6968eba9201854876a7a257034"
-          },
-          "PrimaryURL": "https://avd.aquasec.com/nvd/cve-2026-78408",
-          "DataSource": {
-            "ID": "debian",
-            "Name": "Debian Security Tracker",
-            "URL": "https://salsa.debian.org/security-tracker-team/security-tracker"
-          },
-          "Fingerprint": "sha256:05676d78aebfa92c52d090416f8285794eb211d6b9a6a84ffd8bec829f2cd4b6",
-          "Title": "util-linux: util-linux: nsenter --join-cgroup leaks root cgroup migration authority",
-          "Description": "The nsenter --join-cgroup option opens the target cgroup.procs file as root and leaves that file descriptor open across later namespace and credential changes and across execve(). Because the kernel checks later cgroup migrations using the credentials from the original open, a program run in an attacker-controlled target can inherit root's ability to move host processes between cgroups. After a privileged operator uses --join-cgroup against that target, an unprivileged user can migrate and terminate unrelated root processes.",
-          "Severity": "HIGH",
-          "CweIDs": [
-            "CWE-775"
-          ],
-          "VendorSeverity": {
-            "azure": 3,
-            "redhat": 3
-          },
-          "CVSS": {
-            "redhat": {
-              "V3Vector": "CVSS:3.1/AV:L/AC:L/PR:L/UI:R/S:C/C:N/I:H/A:H",
-              "V3Score": 7.9
-            }
-          },
-          "References": [
-            "http://www.openwall.com/lists/oss-security/2026/09/05/2",
-            "https://access.redhat.com/errata/RHSA-2026:63162",
-            "https://access.redhat.com/security/cve/CVE-2026-78408",
-            "https://bugzilla.redhat.com/show_bug.cgi?id=2522497",
-            "https://github.com/util-linux/util-linux/security/advisories/GHSA-55fx-f4gg-cfhj",
-            "https://nvd.nist.gov/vuln/detail/CVE-2026-78408",
-            "https://www.cve.org/CVERecord?id=CVE-2026-78408"
-          ],
-          "PublishedDate": "2026-09-02T16:17:23.687Z",
-          "LastModifiedDate": "2026-10-30T14:17:09.807Z"
         },
         {
           "VulnerabilityID": "CVE-2026-78410",
@@ -772,7 +767,12 @@
           ],
           "VendorSeverity": {
             "azure": 3,
-            "redhat": 3
+            "bottlerocket": 3,
+            "oracle-oval": 3,
+            "photon": 3,
+            "redhat": 3,
+            "rocky": 3,
+            "ubuntu": 2
           },
           "CVSS": {
             "redhat": {
@@ -781,15 +781,41 @@
             }
           },
           "References": [
+            "http://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-2026-78410",
+            "https://access.redhat.com/errata/RHSA-2026:105061",
             "https://access.redhat.com/errata/RHSA-2026:63162",
+            "https://access.redhat.com/errata/RHSA-2026:93461",
+            "https://access.redhat.com/errata/RHSA-2026:95365",
             "https://access.redhat.com/security/cve/CVE-2026-78410",
+            "https://bugzilla.redhat.com/show_bug.cgi?id=2454956",
+            "https://bugzilla.redhat.com/show_bug.cgi?id=2494101",
+            "https://bugzilla.redhat.com/show_bug.cgi?id=2519646",
+            "https://bugzilla.redhat.com/show_bug.cgi?id=2519647",
+            "https://bugzilla.redhat.com/show_bug.cgi?id=2519648",
+            "https://bugzilla.redhat.com/show_bug.cgi?id=2521999",
+            "https://bugzilla.redhat.com/show_bug.cgi?id=2522497",
             "https://bugzilla.redhat.com/show_bug.cgi?id=2522684",
+            "https://bugzilla.redhat.com/show_bug.cgi?id=2552551",
+            "https://creativecommons.org/licenses/by/4.0/",
+            "https://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-2026-13595",
+            "https://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-2026-27456",
+            "https://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-2026-53612",
+            "https://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-2026-53613",
+            "https://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-2026-53614",
+            "https://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-2026-53615",
+            "https://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-2026-76642",
+            "https://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-2026-78408",
+            "https://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-2026-78410",
+            "https://errata.rockylinux.org/RLSA-2026:93461",
+            "https://github.com/bottlerocket-os/bottlerocket-core-kit/blob/develop/advisories/18.0.0/BRSA-ldtjz3bcx3qo.toml",
             "https://github.com/util-linux/util-linux/security/advisories/GHSA-rh77-686x-2f2m",
+            "https://linux.oracle.com/cve/CVE-2026-78410.html",
+            "https://linux.oracle.com/errata/ELSA-2026-93461.html",
             "https://nvd.nist.gov/vuln/detail/CVE-2026-78410",
             "https://www.cve.org/CVERecord?id=CVE-2026-78410"
           ],
           "PublishedDate": "2026-09-02T16:17:23.983Z",
-          "LastModifiedDate": "2026-10-30T14:17:10Z"
+          "LastModifiedDate": "2026-11-30T18:19:58.773Z"
         },
         {
           "VulnerabilityID": "CVE-2026-4878",
@@ -896,7 +922,7 @@
             "https://creativecommons.org/licenses/by/4.0/",
             "https://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-2026-4878",
             "https://errata.almalinux.org/9/ALSA-2026-19346.html",
-            "https://errata.rockylinux.org/RLSA-2026:19130",
+            "https://errata.rockylinux.org/RLSA-2026:19346",
             "https://github.com/AndrewGMorgan/libcap_mirror/security/advisories/GHSA-f78v-p5hx-m7hh",
             "https://github.com/bottlerocket-os/bottlerocket-core-kit/blob/develop/advisories/14.5.0/BRSA-b8okc9cb56gk.toml",
             "https://linux.oracle.com/cve/CVE-2026-4878.html",
@@ -909,7 +935,7 @@
             "https://www.cve.org/CVERecord?id=CVE-2026-4878"
           ],
           "PublishedDate": "2026-04-09T16:16:31.987Z",
-          "LastModifiedDate": "2026-10-26T21:10:00.17Z"
+          "LastModifiedDate": "2026-11-04T23:17:39.403Z"
         },
         {
           "VulnerabilityID": "CVE-2026-33845",
@@ -1035,7 +1061,7 @@
             "https://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-2026-5260",
             "https://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-2026-5419",
             "https://errata.almalinux.org/9/ALSA-2026-20612.html",
-            "https://errata.rockylinux.org/RLSA-2026:20613",
+            "https://errata.rockylinux.org/RLSA-2026:20612",
             "https://linux.oracle.com/cve/CVE-2026-33845.html",
             "https://linux.oracle.com/errata/ELSA-2026-50346.html",
             "https://nvd.nist.gov/vuln/detail/CVE-2026-33845",
@@ -1046,7 +1072,7 @@
             "https://www.gnutls.org/security-new.html#GNUTLS-SA-2026-04-29-3"
           ],
           "PublishedDate": "2026-04-30T18:16:28.003Z",
-          "LastModifiedDate": "2026-10-26T22:10:00.163Z"
+          "LastModifiedDate": "2026-12-01T03:17:15.323Z"
         },
         {
           "VulnerabilityID": "CVE-2026-42010",
@@ -1175,7 +1201,7 @@
             "https://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-2026-5260",
             "https://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-2026-5419",
             "https://errata.almalinux.org/9/ALSA-2026-20612.html",
-            "https://errata.rockylinux.org/RLSA-2026:20613",
+            "https://errata.rockylinux.org/RLSA-2026:20612",
             "https://linux.oracle.com/cve/CVE-2026-42010.html",
             "https://linux.oracle.com/errata/ELSA-2026-50346.html",
             "https://nvd.nist.gov/vuln/detail/CVE-2026-42010",
@@ -1186,7 +1212,7 @@
             "https://www.gnutls.org/security-new.html#GNUTLS-SA-2026-04-29-4"
           ],
           "PublishedDate": "2026-05-07T12:16:17.977Z",
-          "LastModifiedDate": "2026-10-30T17:17:24.523Z"
+          "LastModifiedDate": "2026-11-20T17:11:45.567Z"
         },
         {
           "VulnerabilityID": "CVE-2025-32988",
@@ -1274,7 +1300,7 @@
             "https://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-2025-32990",
             "https://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-2025-6395",
             "https://errata.almalinux.org/9/ALSA-2025-16116.html",
-            "https://errata.rockylinux.org/RLSA-2025:16115",
+            "https://errata.rockylinux.org/RLSA-2025:16116",
             "https://linux.oracle.com/cve/CVE-2025-32988.html",
             "https://linux.oracle.com/errata/ELSA-2025-20606.html",
             "https://lists.debian.org/debian-lts-announce/2025/08/msg00005.html",
@@ -1285,7 +1311,7 @@
             "https://www.cve.org/CVERecord?id=CVE-2025-32988"
           ],
           "PublishedDate": "2025-07-10T08:15:24.223Z",
-          "LastModifiedDate": "2026-09-01T12:17:18.343Z"
+          "LastModifiedDate": "2026-11-05T15:17:15.407Z"
         },
         {
           "VulnerabilityID": "CVE-2025-32990",
@@ -1367,7 +1393,7 @@
             "https://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-2025-32990",
             "https://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-2025-6395",
             "https://errata.almalinux.org/9/ALSA-2025-16116.html",
-            "https://errata.rockylinux.org/RLSA-2025:16115",
+            "https://errata.rockylinux.org/RLSA-2025:16116",
             "https://linux.oracle.com/cve/CVE-2025-32990.html",
             "https://linux.oracle.com/errata/ELSA-2025-20606.html",
             "https://lists.debian.org/debian-lts-announce/2025/08/msg00005.html",
@@ -1378,7 +1404,7 @@
             "https://www.cve.org/CVERecord?id=CVE-2025-32990"
           ],
           "PublishedDate": "2025-07-10T10:15:33.06Z",
-          "LastModifiedDate": "2026-09-01T12:17:19.423Z"
+          "LastModifiedDate": "2026-11-05T15:17:15.933Z"
         },
         {
           "VulnerabilityID": "CVE-2026-33846",
@@ -1498,7 +1524,7 @@
             "https://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-2026-5260",
             "https://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-2026-5419",
             "https://errata.almalinux.org/9/ALSA-2026-20612.html",
-            "https://errata.rockylinux.org/RLSA-2026:20613",
+            "https://errata.rockylinux.org/RLSA-2026:20612",
             "https://linux.oracle.com/cve/CVE-2026-33846.html",
             "https://linux.oracle.com/errata/ELSA-2026-50346.html",
             "https://nvd.nist.gov/vuln/detail/CVE-2026-33846",
@@ -1509,7 +1535,7 @@
             "https://www.gnutls.org/security-new.html#GNUTLS-SA-2026-04-29-1"
           ],
           "PublishedDate": "2026-05-04T10:15:59.69Z",
-          "LastModifiedDate": "2026-10-26T19:10:00.163Z"
+          "LastModifiedDate": "2026-12-01T02:18:05.59Z"
         },
         {
           "VulnerabilityID": "CVE-2026-3833",
@@ -1631,7 +1657,7 @@
             "https://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-2026-5260",
             "https://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-2026-5419",
             "https://errata.almalinux.org/9/ALSA-2026-20612.html",
-            "https://errata.rockylinux.org/RLSA-2026:20613",
+            "https://errata.rockylinux.org/RLSA-2026:20612",
             "https://gitlab.com/gnutls/gnutls/-/issues/1803",
             "https://linux.oracle.com/cve/CVE-2026-3833.html",
             "https://linux.oracle.com/errata/ELSA-2026-50346.html",
@@ -1642,7 +1668,7 @@
             "https://www.gnutls.org/security-new.html#GNUTLS-SA-2026-04-29-5"
           ],
           "PublishedDate": "2026-04-30T18:16:30.577Z",
-          "LastModifiedDate": "2026-10-26T21:10:00.17Z"
+          "LastModifiedDate": "2026-11-05T22:18:41.977Z"
         },
         {
           "VulnerabilityID": "CVE-2026-42009",
@@ -1765,7 +1791,7 @@
             "https://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-2026-5260",
             "https://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-2026-5419",
             "https://errata.almalinux.org/9/ALSA-2026-20612.html",
-            "https://errata.rockylinux.org/RLSA-2026:20613",
+            "https://errata.rockylinux.org/RLSA-2026:20612",
             "https://linux.oracle.com/cve/CVE-2026-42009.html",
             "https://linux.oracle.com/errata/ELSA-2026-50346.html",
             "https://nvd.nist.gov/vuln/detail/CVE-2026-42009",
@@ -1776,7 +1802,7 @@
             "https://www.gnutls.org/security-new.html#GNUTLS-SA-2026-04-29-2"
           ],
           "PublishedDate": "2026-05-18T13:16:32.707Z",
-          "LastModifiedDate": "2026-10-30T17:17:23.663Z"
+          "LastModifiedDate": "2026-11-20T15:06:06.767Z"
         },
         {
           "VulnerabilityID": "CVE-2025-31115",
@@ -1877,7 +1903,11 @@
             "CWE-367"
           ],
           "VendorSeverity": {
+            "alma": 3,
+            "azure": 3,
+            "oracle-oval": 3,
             "redhat": 3,
+            "rocky": 3,
             "ubuntu": 2
           },
           "CVSS": {
@@ -1887,7 +1917,19 @@
             }
           },
           "References": [
+            "https://access.redhat.com/errata/RHSA-2026:96212",
+            "https://access.redhat.com/errata/RHSA-2026:97522",
             "https://access.redhat.com/security/cve/CVE-2026-53613",
+            "https://bugzilla.redhat.com/2494101",
+            "https://bugzilla.redhat.com/2519646",
+            "https://bugzilla.redhat.com/2552551",
+            "https://bugzilla.redhat.com/show_bug.cgi?id=2494101",
+            "https://bugzilla.redhat.com/show_bug.cgi?id=2519646",
+            "https://creativecommons.org/licenses/by/4.0/",
+            "https://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-2026-13595",
+            "https://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-2026-53613",
+            "https://errata.almalinux.org/8/ALSA-2026-96212.html",
+            "https://errata.rockylinux.org/RLSA-2026:97522",
             "https://github.com/util-linux/util-linux/commit/0b010025a0e429bc80355c94db86a843395d49e2",
             "https://github.com/util-linux/util-linux/commit/0d3d55975aa3492c62fd345eac38f41cd166c0b0",
             "https://github.com/util-linux/util-linux/commit/2c773f336134acf016e639abb6f12ba7341fe4b8",
@@ -1902,6 +1944,8 @@
             "https://github.com/util-linux/util-linux/releases/tag/v2.42.2",
             "https://github.com/util-linux/util-linux/releases/tag/v2.42.4",
             "https://github.com/util-linux/util-linux/security/advisories/GHSA-8gj5-72r3-428g",
+            "https://linux.oracle.com/cve/CVE-2026-53613.html",
+            "https://linux.oracle.com/errata/ELSA-2026-97522.html",
             "https://nvd.nist.gov/vuln/detail/CVE-2026-53613",
             "https://ubuntu.com/security/notices/USN-8702-1",
             "https://www.cve.org/CVERecord?id=CVE-2026-53613"
@@ -1937,8 +1981,12 @@
             "CWE-190"
           ],
           "VendorSeverity": {
+            "alma": 3,
             "amazon": 3,
+            "azure": 3,
+            "oracle-oval": 3,
             "redhat": 3,
+            "rocky": 3,
             "ubuntu": 2
           },
           "CVSS": {
@@ -1948,121 +1996,27 @@
             }
           },
           "References": [
+            "https://access.redhat.com/errata/RHSA-2026:98519",
             "https://access.redhat.com/security/cve/CVE-2026-53615",
+            "https://bugzilla.redhat.com/2552551",
+            "https://bugzilla.redhat.com/show_bug.cgi?id=2552551",
+            "https://creativecommons.org/licenses/by/4.0/",
+            "https://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-2026-53615",
+            "https://errata.almalinux.org/9/ALSA-2026-98519.html",
+            "https://errata.rockylinux.org/RLSA-2026:98519",
             "https://github.com/util-linux/util-linux/commit/05c2dbadf34cc74192287f377904afaaf4061623",
             "https://github.com/util-linux/util-linux/commit/a2d858176b609ab5b8535021a3af9cd302d23d31",
             "https://github.com/util-linux/util-linux/commit/e9d544d013267ea86b70ee8ff78abd280e6641af",
             "https://github.com/util-linux/util-linux/releases/tag/v2.41.4",
             "https://github.com/util-linux/util-linux/security/advisories/GHSA-h4rw-gv36-wmp5",
+            "https://linux.oracle.com/cve/CVE-2026-53615.html",
+            "https://linux.oracle.com/errata/ELSA-2026-98630.html",
             "https://nvd.nist.gov/vuln/detail/CVE-2026-53615",
             "https://ubuntu.com/security/notices/USN-8702-1",
             "https://www.cve.org/CVERecord?id=CVE-2026-53615"
           ],
           "PublishedDate": "2026-10-14T16:17:46.07Z",
           "LastModifiedDate": "2026-10-16T16:00:33.533Z"
-        },
-        {
-          "VulnerabilityID": "CVE-2026-76642",
-          "PkgID": "libmount1@2.38.1-5+deb12u1",
-          "PkgName": "libmount1",
-          "PkgIdentifier": {
-            "PURL": "pkg:deb/debian/libmount1@2.38.1-5%2Bdeb12u1?arch=amd64&distro=debian-12.6",
-            "UID": "1fe515309ccbc2f4"
-          },
-          "InstalledVersion": "2.38.1-5+deb12u1",
-          "Status": "affected",
-          "Layer": {
-            "Digest": "sha256:e4fff0779e6ddd22366469f08626c3ab1884b5cbe1719b26da238c95f247b305",
-            "DiffID": "sha256:9853575bc4f955c5892dd64187538a6cd02dba6968eba9201854876a7a257034"
-          },
-          "PrimaryURL": "https://avd.aquasec.com/nvd/cve-2026-76642",
-          "DataSource": {
-            "ID": "debian",
-            "Name": "Debian Security Tracker",
-            "URL": "https://salsa.debian.org/security-tracker-team/security-tracker"
-          },
-          "Fingerprint": "sha256:bf0ac584f2cc81ecfd48907f4af89c0bf8e796be911db882ea29f83ac3aaf6c0",
-          "Title": "util-linux: util-linux: failed external mount helper still runs privileged X-mount post-hooks",
-          "Description": "util-linux versions through 2.41.5 and 2.42.2 fail to check mount helper exit status before running post-mount hooks, allowing unprivileged users to execute privileged operations on pre-existing filesystems. Attackers can exploit X-mount.idmap or X-mount.owner hooks to clone filesystems with inherited suid bits or modify target inode permissions after a helper fails, achieving privilege escalation.",
-          "Severity": "HIGH",
-          "CweIDs": [
-            "CWE-390"
-          ],
-          "VendorSeverity": {
-            "azure": 2,
-            "photon": 3,
-            "redhat": 3
-          },
-          "CVSS": {
-            "redhat": {
-              "V3Vector": "CVSS:3.1/AV:L/AC:L/PR:L/UI:N/S:U/C:H/I:H/A:H",
-              "V3Score": 7.8
-            }
-          },
-          "References": [
-            "https://access.redhat.com/security/cve/CVE-2026-76642",
-            "https://github.com/util-linux/util-linux",
-            "https://github.com/util-linux/util-linux/blob/v2.42.2/libmount/src/context_mount.c#L476",
-            "https://github.com/util-linux/util-linux/blob/v2.42.2/libmount/src/context_mount.c#L892",
-            "https://github.com/util-linux/util-linux/commit/1d14676ea70003e9f5b2a6a76af0cadb1190411a",
-            "https://github.com/util-linux/util-linux/commit/a15c00a9e545aa8b9cf6ec0f888ff6c7b3eaeedc",
-            "https://github.com/util-linux/util-linux/commit/f57cea130839c0af8dc0525274267ae4cfd66bbf",
-            "https://github.com/util-linux/util-linux/security/advisories/GHSA-m25x-3hj9-m26f",
-            "https://nvd.nist.gov/vuln/detail/CVE-2026-76642",
-            "https://www.cve.org/CVERecord?id=CVE-2026-76642",
-            "https://www.vulncheck.com/advisories/util-linux-libmount-privilege-escalation-via-failed-mount-helper"
-          ],
-          "PublishedDate": "2026-09-03T13:06:08.44Z",
-          "LastModifiedDate": "2026-09-24T20:28:01.78Z"
-        },
-        {
-          "VulnerabilityID": "CVE-2026-78408",
-          "PkgID": "libmount1@2.38.1-5+deb12u1",
-          "PkgName": "libmount1",
-          "PkgIdentifier": {
-            "PURL": "pkg:deb/debian/libmount1@2.38.1-5%2Bdeb12u1?arch=amd64&distro=debian-12.6",
-            "UID": "1fe515309ccbc2f4"
-          },
-          "InstalledVersion": "2.38.1-5+deb12u1",
-          "Status": "affected",
-          "Layer": {
-            "Digest": "sha256:e4fff0779e6ddd22366469f08626c3ab1884b5cbe1719b26da238c95f247b305",
-            "DiffID": "sha256:9853575bc4f955c5892dd64187538a6cd02dba6968eba9201854876a7a257034"
-          },
-          "PrimaryURL": "https://avd.aquasec.com/nvd/cve-2026-78408",
-          "DataSource": {
-            "ID": "debian",
-            "Name": "Debian Security Tracker",
-            "URL": "https://salsa.debian.org/security-tracker-team/security-tracker"
-          },
-          "Fingerprint": "sha256:e3930acfdf414810ef5b2130a7c167c8d266cedae9bb855c6850f832c243ead0",
-          "Title": "util-linux: util-linux: nsenter --join-cgroup leaks root cgroup migration authority",
-          "Description": "The nsenter --join-cgroup option opens the target cgroup.procs file as root and leaves that file descriptor open across later namespace and credential changes and across execve(). Because the kernel checks later cgroup migrations using the credentials from the original open, a program run in an attacker-controlled target can inherit root's ability to move host processes between cgroups. After a privileged operator uses --join-cgroup against that target, an unprivileged user can migrate and terminate unrelated root processes.",
-          "Severity": "HIGH",
-          "CweIDs": [
-            "CWE-775"
-          ],
-          "VendorSeverity": {
-            "azure": 3,
-            "redhat": 3
-          },
-          "CVSS": {
-            "redhat": {
-              "V3Vector": "CVSS:3.1/AV:L/AC:L/PR:L/UI:R/S:C/C:N/I:H/A:H",
-              "V3Score": 7.9
-            }
-          },
-          "References": [
-            "http://www.openwall.com/lists/oss-security/2026/09/05/2",
-            "https://access.redhat.com/errata/RHSA-2026:63162",
-            "https://access.redhat.com/security/cve/CVE-2026-78408",
-            "https://bugzilla.redhat.com/show_bug.cgi?id=2522497",
-            "https://github.com/util-linux/util-linux/security/advisories/GHSA-55fx-f4gg-cfhj",
-            "https://nvd.nist.gov/vuln/detail/CVE-2026-78408",
-            "https://www.cve.org/CVERecord?id=CVE-2026-78408"
-          ],
-          "PublishedDate": "2026-09-02T16:17:23.687Z",
-          "LastModifiedDate": "2026-10-30T14:17:09.807Z"
         },
         {
           "VulnerabilityID": "CVE-2026-78410",
@@ -2093,7 +2047,12 @@
           ],
           "VendorSeverity": {
             "azure": 3,
-            "redhat": 3
+            "bottlerocket": 3,
+            "oracle-oval": 3,
+            "photon": 3,
+            "redhat": 3,
+            "rocky": 3,
+            "ubuntu": 2
           },
           "CVSS": {
             "redhat": {
@@ -2102,18 +2061,47 @@
             }
           },
           "References": [
+            "http://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-2026-78410",
+            "https://access.redhat.com/errata/RHSA-2026:105061",
             "https://access.redhat.com/errata/RHSA-2026:63162",
+            "https://access.redhat.com/errata/RHSA-2026:93461",
+            "https://access.redhat.com/errata/RHSA-2026:95365",
             "https://access.redhat.com/security/cve/CVE-2026-78410",
+            "https://bugzilla.redhat.com/show_bug.cgi?id=2454956",
+            "https://bugzilla.redhat.com/show_bug.cgi?id=2494101",
+            "https://bugzilla.redhat.com/show_bug.cgi?id=2519646",
+            "https://bugzilla.redhat.com/show_bug.cgi?id=2519647",
+            "https://bugzilla.redhat.com/show_bug.cgi?id=2519648",
+            "https://bugzilla.redhat.com/show_bug.cgi?id=2521999",
+            "https://bugzilla.redhat.com/show_bug.cgi?id=2522497",
             "https://bugzilla.redhat.com/show_bug.cgi?id=2522684",
+            "https://bugzilla.redhat.com/show_bug.cgi?id=2552551",
+            "https://creativecommons.org/licenses/by/4.0/",
+            "https://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-2026-13595",
+            "https://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-2026-27456",
+            "https://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-2026-53612",
+            "https://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-2026-53613",
+            "https://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-2026-53614",
+            "https://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-2026-53615",
+            "https://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-2026-76642",
+            "https://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-2026-78408",
+            "https://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-2026-78410",
+            "https://errata.rockylinux.org/RLSA-2026:93461",
+            "https://github.com/bottlerocket-os/bottlerocket-core-kit/blob/develop/advisories/18.0.0/BRSA-ldtjz3bcx3qo.toml",
             "https://github.com/util-linux/util-linux/security/advisories/GHSA-rh77-686x-2f2m",
+            "https://linux.oracle.com/cve/CVE-2026-78410.html",
+            "https://linux.oracle.com/errata/ELSA-2026-93461.html",
             "https://nvd.nist.gov/vuln/detail/CVE-2026-78410",
             "https://www.cve.org/CVERecord?id=CVE-2026-78410"
           ],
           "PublishedDate": "2026-09-02T16:17:23.983Z",
-          "LastModifiedDate": "2026-10-30T14:17:10Z"
+          "LastModifiedDate": "2026-11-30T18:19:58.773Z"
         },
         {
           "VulnerabilityID": "CVE-2025-6020",
+          "VendorIDs": [
+            "DLA-4941-1"
+          ],
           "PkgID": "libpam-modules@1.5.2-6+deb12u1",
           "PkgName": "libpam-modules",
           "PkgIdentifier": {
@@ -2121,7 +2109,7 @@
             "UID": "2e170b3bdebff01d"
           },
           "InstalledVersion": "1.5.2-6+deb12u1",
-          "FixedVersion": "1.5.2-6+deb12u2",
+          "FixedVersion": "1.5.2-6+deb12u3",
           "Status": "fixed",
           "Layer": {
             "Digest": "sha256:e4fff0779e6ddd22366469f08626c3ab1884b5cbe1719b26da238c95f247b305",
@@ -2192,21 +2180,25 @@
             "https://creativecommons.org/licenses/by/4.0/",
             "https://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-2025-6020",
             "https://errata.almalinux.org/9/ALSA-2025-9526.html",
-            "https://errata.rockylinux.org/RLSA-2025:20181",
+            "https://errata.rockylinux.org/RLSA-2025:9526",
             "https://github.com/linux-pam/linux-pam/security/advisories/GHSA-f9p8-gjr4-j9gx",
             "https://linux.oracle.com/cve/CVE-2025-6020.html",
             "https://linux.oracle.com/errata/ELSA-2025-9526.html",
             "https://lists.debian.org/debian-lts-announce/2025/09/msg00021.html",
             "https://nvd.nist.gov/vuln/detail/CVE-2025-6020",
             "https://ubuntu.com/security/notices/USN-7580-1",
+            "https://ubuntu.com/security/notices/USN-9284-1",
             "https://www.cve.org/CVERecord?id=CVE-2025-6020",
             "https://www.openwall.com/lists/oss-security/2025/06/17/1"
           ],
           "PublishedDate": "2025-06-17T13:15:21.66Z",
-          "LastModifiedDate": "2026-10-12T20:17:06.653Z"
+          "LastModifiedDate": "2026-11-06T01:17:47.313Z"
         },
         {
           "VulnerabilityID": "CVE-2025-6020",
+          "VendorIDs": [
+            "DLA-4941-1"
+          ],
           "PkgID": "libpam-modules-bin@1.5.2-6+deb12u1",
           "PkgName": "libpam-modules-bin",
           "PkgIdentifier": {
@@ -2214,7 +2206,7 @@
             "UID": "5ae39594d6719d58"
           },
           "InstalledVersion": "1.5.2-6+deb12u1",
-          "FixedVersion": "1.5.2-6+deb12u2",
+          "FixedVersion": "1.5.2-6+deb12u3",
           "Status": "fixed",
           "Layer": {
             "Digest": "sha256:e4fff0779e6ddd22366469f08626c3ab1884b5cbe1719b26da238c95f247b305",
@@ -2285,21 +2277,25 @@
             "https://creativecommons.org/licenses/by/4.0/",
             "https://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-2025-6020",
             "https://errata.almalinux.org/9/ALSA-2025-9526.html",
-            "https://errata.rockylinux.org/RLSA-2025:20181",
+            "https://errata.rockylinux.org/RLSA-2025:9526",
             "https://github.com/linux-pam/linux-pam/security/advisories/GHSA-f9p8-gjr4-j9gx",
             "https://linux.oracle.com/cve/CVE-2025-6020.html",
             "https://linux.oracle.com/errata/ELSA-2025-9526.html",
             "https://lists.debian.org/debian-lts-announce/2025/09/msg00021.html",
             "https://nvd.nist.gov/vuln/detail/CVE-2025-6020",
             "https://ubuntu.com/security/notices/USN-7580-1",
+            "https://ubuntu.com/security/notices/USN-9284-1",
             "https://www.cve.org/CVERecord?id=CVE-2025-6020",
             "https://www.openwall.com/lists/oss-security/2025/06/17/1"
           ],
           "PublishedDate": "2025-06-17T13:15:21.66Z",
-          "LastModifiedDate": "2026-10-12T20:17:06.653Z"
+          "LastModifiedDate": "2026-11-06T01:17:47.313Z"
         },
         {
           "VulnerabilityID": "CVE-2025-6020",
+          "VendorIDs": [
+            "DLA-4941-1"
+          ],
           "PkgID": "libpam-runtime@1.5.2-6+deb12u1",
           "PkgName": "libpam-runtime",
           "PkgIdentifier": {
@@ -2307,7 +2303,7 @@
             "UID": "6329bebc45adfb87"
           },
           "InstalledVersion": "1.5.2-6+deb12u1",
-          "FixedVersion": "1.5.2-6+deb12u2",
+          "FixedVersion": "1.5.2-6+deb12u3",
           "Status": "fixed",
           "Layer": {
             "Digest": "sha256:e4fff0779e6ddd22366469f08626c3ab1884b5cbe1719b26da238c95f247b305",
@@ -2378,21 +2374,25 @@
             "https://creativecommons.org/licenses/by/4.0/",
             "https://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-2025-6020",
             "https://errata.almalinux.org/9/ALSA-2025-9526.html",
-            "https://errata.rockylinux.org/RLSA-2025:20181",
+            "https://errata.rockylinux.org/RLSA-2025:9526",
             "https://github.com/linux-pam/linux-pam/security/advisories/GHSA-f9p8-gjr4-j9gx",
             "https://linux.oracle.com/cve/CVE-2025-6020.html",
             "https://linux.oracle.com/errata/ELSA-2025-9526.html",
             "https://lists.debian.org/debian-lts-announce/2025/09/msg00021.html",
             "https://nvd.nist.gov/vuln/detail/CVE-2025-6020",
             "https://ubuntu.com/security/notices/USN-7580-1",
+            "https://ubuntu.com/security/notices/USN-9284-1",
             "https://www.cve.org/CVERecord?id=CVE-2025-6020",
             "https://www.openwall.com/lists/oss-security/2025/06/17/1"
           ],
           "PublishedDate": "2025-06-17T13:15:21.66Z",
-          "LastModifiedDate": "2026-10-12T20:17:06.653Z"
+          "LastModifiedDate": "2026-11-06T01:17:47.313Z"
         },
         {
           "VulnerabilityID": "CVE-2025-6020",
+          "VendorIDs": [
+            "DLA-4941-1"
+          ],
           "PkgID": "libpam0g@1.5.2-6+deb12u1",
           "PkgName": "libpam0g",
           "PkgIdentifier": {
@@ -2400,7 +2400,7 @@
             "UID": "6c55eac70c183bfb"
           },
           "InstalledVersion": "1.5.2-6+deb12u1",
-          "FixedVersion": "1.5.2-6+deb12u2",
+          "FixedVersion": "1.5.2-6+deb12u3",
           "Status": "fixed",
           "Layer": {
             "Digest": "sha256:e4fff0779e6ddd22366469f08626c3ab1884b5cbe1719b26da238c95f247b305",
@@ -2471,18 +2471,19 @@
             "https://creativecommons.org/licenses/by/4.0/",
             "https://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-2025-6020",
             "https://errata.almalinux.org/9/ALSA-2025-9526.html",
-            "https://errata.rockylinux.org/RLSA-2025:20181",
+            "https://errata.rockylinux.org/RLSA-2025:9526",
             "https://github.com/linux-pam/linux-pam/security/advisories/GHSA-f9p8-gjr4-j9gx",
             "https://linux.oracle.com/cve/CVE-2025-6020.html",
             "https://linux.oracle.com/errata/ELSA-2025-9526.html",
             "https://lists.debian.org/debian-lts-announce/2025/09/msg00021.html",
             "https://nvd.nist.gov/vuln/detail/CVE-2025-6020",
             "https://ubuntu.com/security/notices/USN-7580-1",
+            "https://ubuntu.com/security/notices/USN-9284-1",
             "https://www.cve.org/CVERecord?id=CVE-2025-6020",
             "https://www.openwall.com/lists/oss-security/2025/06/17/1"
           ],
           "PublishedDate": "2025-06-17T13:15:21.66Z",
-          "LastModifiedDate": "2026-10-12T20:17:06.653Z"
+          "LastModifiedDate": "2026-11-06T01:17:47.313Z"
         },
         {
           "VulnerabilityID": "CVE-2026-103111",
@@ -2531,7 +2532,6 @@
             }
           },
           "References": [
-            "https://access.redhat.com/errata/RHSA-2026:81522",
             "https://access.redhat.com/errata/RHSA-2026:81532",
             "https://access.redhat.com/security/cve/CVE-2026-103111",
             "https://bugzilla.redhat.com/2528993",
@@ -2557,12 +2557,13 @@
             "https://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-2026-89160",
             "https://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-2026-89161",
             "https://errata.almalinux.org/9/ALSA-2026-81532.html",
-            "https://errata.rockylinux.org/RLSA-2026:81522",
+            "https://errata.rockylinux.org/RLSA-2026:81532",
             "https://github.com/PCRE2Project/pcre2/security/advisories/GHSA-r9hj-j2rw-4q3m",
             "https://linux.oracle.com/cve/CVE-2026-103111.html",
-            "https://linux.oracle.com/errata/ELSA-2026-84799.html",
+            "https://linux.oracle.com/errata/ELSA-2026-95371.html",
             "https://lists.debian.org/debian-lts-announce/2026/10/msg00008.html",
             "https://nvd.nist.gov/vuln/detail/CVE-2026-103111",
+            "https://ubuntu.com/security/notices/USN-8974-1",
             "https://www.cve.org/CVERecord?id=CVE-2026-103111"
           ],
           "PublishedDate": "2026-09-30T05:16:45.863Z",
@@ -2618,7 +2619,6 @@
           "References": [
             "http://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-2026-86145",
             "http://www.openwall.com/lists/oss-security/2026/09/05/3",
-            "https://access.redhat.com/errata/RHSA-2026:81522",
             "https://access.redhat.com/errata/RHSA-2026:81532",
             "https://access.redhat.com/security/cve/CVE-2026-86145",
             "https://bugzilla.redhat.com/2528993",
@@ -2644,7 +2644,7 @@
             "https://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-2026-89160",
             "https://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-2026-89161",
             "https://errata.almalinux.org/9/ALSA-2026-81532.html",
-            "https://errata.rockylinux.org/RLSA-2026:81522",
+            "https://errata.rockylinux.org/RLSA-2026:81532",
             "https://github.com/PCRE2Project/pcre2/releases/tag/pcre2-10.48",
             "https://github.com/PCRE2Project/pcre2/security/advisories/GHSA-3r4p-g7gg-ppmf",
             "https://github.com/bottlerocket-os/bottlerocket-core-kit/blob/develop/advisories/17.1.0/BRSA-xqvt0yt0g9rb.toml",
@@ -2652,6 +2652,7 @@
             "https://linux.oracle.com/cve/CVE-2026-86145.html",
             "https://linux.oracle.com/errata/ELSA-2026-84799.html",
             "https://nvd.nist.gov/vuln/detail/CVE-2026-86145",
+            "https://ubuntu.com/security/notices/USN-8974-1",
             "https://www.cve.org/CVERecord?id=CVE-2026-86145"
           ],
           "PublishedDate": "2026-09-05T06:17:10.37Z",
@@ -2710,7 +2711,6 @@
             }
           },
           "References": [
-            "https://access.redhat.com/errata/RHSA-2026:81522",
             "https://access.redhat.com/errata/RHSA-2026:81532",
             "https://access.redhat.com/security/cve/CVE-2026-89157",
             "https://bugzilla.redhat.com/2528993",
@@ -2736,12 +2736,13 @@
             "https://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-2026-89160",
             "https://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-2026-89161",
             "https://errata.almalinux.org/9/ALSA-2026-81532.html",
-            "https://errata.rockylinux.org/RLSA-2026:81522",
+            "https://errata.rockylinux.org/RLSA-2026:81532",
             "https://github.com/PCRE2Project/pcre2/releases/tag/pcre2-10.48",
             "https://github.com/PCRE2Project/pcre2/security/advisories/GHSA-q8g2-wprr-34m9",
             "https://linux.oracle.com/cve/CVE-2026-89157.html",
             "https://linux.oracle.com/errata/ELSA-2026-81613.html",
             "https://nvd.nist.gov/vuln/detail/CVE-2026-89157",
+            "https://ubuntu.com/security/notices/USN-8974-1",
             "https://www.cve.org/CVERecord?id=CVE-2026-89157"
           ],
           "PublishedDate": "2026-09-11T04:18:03.753Z",
@@ -2800,7 +2801,6 @@
             }
           },
           "References": [
-            "https://access.redhat.com/errata/RHSA-2026:81522",
             "https://access.redhat.com/errata/RHSA-2026:81532",
             "https://access.redhat.com/security/cve/CVE-2026-89161",
             "https://bugzilla.redhat.com/2528993",
@@ -2826,13 +2826,14 @@
             "https://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-2026-89160",
             "https://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-2026-89161",
             "https://errata.almalinux.org/9/ALSA-2026-81532.html",
-            "https://errata.rockylinux.org/RLSA-2026:81522",
+            "https://errata.rockylinux.org/RLSA-2026:81532",
             "https://github.com/PCRE2Project/pcre2/commit/1dcd0cf42a6a7cb62cc9a7c024196733abcfda95%20%28pcre2-10.48-RC1%29",
             "https://github.com/PCRE2Project/pcre2/pull/937",
             "https://github.com/PCRE2Project/pcre2/releases/tag/pcre2-10.48",
             "https://linux.oracle.com/cve/CVE-2026-89161.html",
             "https://linux.oracle.com/errata/ELSA-2026-84799.html",
             "https://nvd.nist.gov/vuln/detail/CVE-2026-89161",
+            "https://ubuntu.com/security/notices/USN-8974-1",
             "https://www.cve.org/CVERecord?id=CVE-2026-89161"
           ],
           "PublishedDate": "2026-09-11T04:18:04.47Z",
@@ -2866,7 +2867,11 @@
             "CWE-367"
           ],
           "VendorSeverity": {
+            "alma": 3,
+            "azure": 3,
+            "oracle-oval": 3,
             "redhat": 3,
+            "rocky": 3,
             "ubuntu": 2
           },
           "CVSS": {
@@ -2876,7 +2881,19 @@
             }
           },
           "References": [
+            "https://access.redhat.com/errata/RHSA-2026:96212",
+            "https://access.redhat.com/errata/RHSA-2026:97522",
             "https://access.redhat.com/security/cve/CVE-2026-53613",
+            "https://bugzilla.redhat.com/2494101",
+            "https://bugzilla.redhat.com/2519646",
+            "https://bugzilla.redhat.com/2552551",
+            "https://bugzilla.redhat.com/show_bug.cgi?id=2494101",
+            "https://bugzilla.redhat.com/show_bug.cgi?id=2519646",
+            "https://creativecommons.org/licenses/by/4.0/",
+            "https://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-2026-13595",
+            "https://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-2026-53613",
+            "https://errata.almalinux.org/8/ALSA-2026-96212.html",
+            "https://errata.rockylinux.org/RLSA-2026:97522",
             "https://github.com/util-linux/util-linux/commit/0b010025a0e429bc80355c94db86a843395d49e2",
             "https://github.com/util-linux/util-linux/commit/0d3d55975aa3492c62fd345eac38f41cd166c0b0",
             "https://github.com/util-linux/util-linux/commit/2c773f336134acf016e639abb6f12ba7341fe4b8",
@@ -2891,6 +2908,8 @@
             "https://github.com/util-linux/util-linux/releases/tag/v2.42.2",
             "https://github.com/util-linux/util-linux/releases/tag/v2.42.4",
             "https://github.com/util-linux/util-linux/security/advisories/GHSA-8gj5-72r3-428g",
+            "https://linux.oracle.com/cve/CVE-2026-53613.html",
+            "https://linux.oracle.com/errata/ELSA-2026-97522.html",
             "https://nvd.nist.gov/vuln/detail/CVE-2026-53613",
             "https://ubuntu.com/security/notices/USN-8702-1",
             "https://www.cve.org/CVERecord?id=CVE-2026-53613"
@@ -2926,8 +2945,12 @@
             "CWE-190"
           ],
           "VendorSeverity": {
+            "alma": 3,
             "amazon": 3,
+            "azure": 3,
+            "oracle-oval": 3,
             "redhat": 3,
+            "rocky": 3,
             "ubuntu": 2
           },
           "CVSS": {
@@ -2937,121 +2960,27 @@
             }
           },
           "References": [
+            "https://access.redhat.com/errata/RHSA-2026:98519",
             "https://access.redhat.com/security/cve/CVE-2026-53615",
+            "https://bugzilla.redhat.com/2552551",
+            "https://bugzilla.redhat.com/show_bug.cgi?id=2552551",
+            "https://creativecommons.org/licenses/by/4.0/",
+            "https://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-2026-53615",
+            "https://errata.almalinux.org/9/ALSA-2026-98519.html",
+            "https://errata.rockylinux.org/RLSA-2026:98519",
             "https://github.com/util-linux/util-linux/commit/05c2dbadf34cc74192287f377904afaaf4061623",
             "https://github.com/util-linux/util-linux/commit/a2d858176b609ab5b8535021a3af9cd302d23d31",
             "https://github.com/util-linux/util-linux/commit/e9d544d013267ea86b70ee8ff78abd280e6641af",
             "https://github.com/util-linux/util-linux/releases/tag/v2.41.4",
             "https://github.com/util-linux/util-linux/security/advisories/GHSA-h4rw-gv36-wmp5",
+            "https://linux.oracle.com/cve/CVE-2026-53615.html",
+            "https://linux.oracle.com/errata/ELSA-2026-98630.html",
             "https://nvd.nist.gov/vuln/detail/CVE-2026-53615",
             "https://ubuntu.com/security/notices/USN-8702-1",
             "https://www.cve.org/CVERecord?id=CVE-2026-53615"
           ],
           "PublishedDate": "2026-10-14T16:17:46.07Z",
           "LastModifiedDate": "2026-10-16T16:00:33.533Z"
-        },
-        {
-          "VulnerabilityID": "CVE-2026-76642",
-          "PkgID": "libsmartcols1@2.38.1-5+deb12u1",
-          "PkgName": "libsmartcols1",
-          "PkgIdentifier": {
-            "PURL": "pkg:deb/debian/libsmartcols1@2.38.1-5%2Bdeb12u1?arch=amd64&distro=debian-12.6",
-            "UID": "76dd1a71ad7c4913"
-          },
-          "InstalledVersion": "2.38.1-5+deb12u1",
-          "Status": "affected",
-          "Layer": {
-            "Digest": "sha256:e4fff0779e6ddd22366469f08626c3ab1884b5cbe1719b26da238c95f247b305",
-            "DiffID": "sha256:9853575bc4f955c5892dd64187538a6cd02dba6968eba9201854876a7a257034"
-          },
-          "PrimaryURL": "https://avd.aquasec.com/nvd/cve-2026-76642",
-          "DataSource": {
-            "ID": "debian",
-            "Name": "Debian Security Tracker",
-            "URL": "https://salsa.debian.org/security-tracker-team/security-tracker"
-          },
-          "Fingerprint": "sha256:d52603e2074bbb6ee3a5a04ec02e902dc5ec061636782a9eae43f6c33fa5ef21",
-          "Title": "util-linux: util-linux: failed external mount helper still runs privileged X-mount post-hooks",
-          "Description": "util-linux versions through 2.41.5 and 2.42.2 fail to check mount helper exit status before running post-mount hooks, allowing unprivileged users to execute privileged operations on pre-existing filesystems. Attackers can exploit X-mount.idmap or X-mount.owner hooks to clone filesystems with inherited suid bits or modify target inode permissions after a helper fails, achieving privilege escalation.",
-          "Severity": "HIGH",
-          "CweIDs": [
-            "CWE-390"
-          ],
-          "VendorSeverity": {
-            "azure": 2,
-            "photon": 3,
-            "redhat": 3
-          },
-          "CVSS": {
-            "redhat": {
-              "V3Vector": "CVSS:3.1/AV:L/AC:L/PR:L/UI:N/S:U/C:H/I:H/A:H",
-              "V3Score": 7.8
-            }
-          },
-          "References": [
-            "https://access.redhat.com/security/cve/CVE-2026-76642",
-            "https://github.com/util-linux/util-linux",
-            "https://github.com/util-linux/util-linux/blob/v2.42.2/libmount/src/context_mount.c#L476",
-            "https://github.com/util-linux/util-linux/blob/v2.42.2/libmount/src/context_mount.c#L892",
-            "https://github.com/util-linux/util-linux/commit/1d14676ea70003e9f5b2a6a76af0cadb1190411a",
-            "https://github.com/util-linux/util-linux/commit/a15c00a9e545aa8b9cf6ec0f888ff6c7b3eaeedc",
-            "https://github.com/util-linux/util-linux/commit/f57cea130839c0af8dc0525274267ae4cfd66bbf",
-            "https://github.com/util-linux/util-linux/security/advisories/GHSA-m25x-3hj9-m26f",
-            "https://nvd.nist.gov/vuln/detail/CVE-2026-76642",
-            "https://www.cve.org/CVERecord?id=CVE-2026-76642",
-            "https://www.vulncheck.com/advisories/util-linux-libmount-privilege-escalation-via-failed-mount-helper"
-          ],
-          "PublishedDate": "2026-09-03T13:06:08.44Z",
-          "LastModifiedDate": "2026-09-24T20:28:01.78Z"
-        },
-        {
-          "VulnerabilityID": "CVE-2026-78408",
-          "PkgID": "libsmartcols1@2.38.1-5+deb12u1",
-          "PkgName": "libsmartcols1",
-          "PkgIdentifier": {
-            "PURL": "pkg:deb/debian/libsmartcols1@2.38.1-5%2Bdeb12u1?arch=amd64&distro=debian-12.6",
-            "UID": "76dd1a71ad7c4913"
-          },
-          "InstalledVersion": "2.38.1-5+deb12u1",
-          "Status": "affected",
-          "Layer": {
-            "Digest": "sha256:e4fff0779e6ddd22366469f08626c3ab1884b5cbe1719b26da238c95f247b305",
-            "DiffID": "sha256:9853575bc4f955c5892dd64187538a6cd02dba6968eba9201854876a7a257034"
-          },
-          "PrimaryURL": "https://avd.aquasec.com/nvd/cve-2026-78408",
-          "DataSource": {
-            "ID": "debian",
-            "Name": "Debian Security Tracker",
-            "URL": "https://salsa.debian.org/security-tracker-team/security-tracker"
-          },
-          "Fingerprint": "sha256:07d12924289465a5b273c4ec8bcca0000e63f1a52b05db3a0a129381579e34e8",
-          "Title": "util-linux: util-linux: nsenter --join-cgroup leaks root cgroup migration authority",
-          "Description": "The nsenter --join-cgroup option opens the target cgroup.procs file as root and leaves that file descriptor open across later namespace and credential changes and across execve(). Because the kernel checks later cgroup migrations using the credentials from the original open, a program run in an attacker-controlled target can inherit root's ability to move host processes between cgroups. After a privileged operator uses --join-cgroup against that target, an unprivileged user can migrate and terminate unrelated root processes.",
-          "Severity": "HIGH",
-          "CweIDs": [
-            "CWE-775"
-          ],
-          "VendorSeverity": {
-            "azure": 3,
-            "redhat": 3
-          },
-          "CVSS": {
-            "redhat": {
-              "V3Vector": "CVSS:3.1/AV:L/AC:L/PR:L/UI:R/S:C/C:N/I:H/A:H",
-              "V3Score": 7.9
-            }
-          },
-          "References": [
-            "http://www.openwall.com/lists/oss-security/2026/09/05/2",
-            "https://access.redhat.com/errata/RHSA-2026:63162",
-            "https://access.redhat.com/security/cve/CVE-2026-78408",
-            "https://bugzilla.redhat.com/show_bug.cgi?id=2522497",
-            "https://github.com/util-linux/util-linux/security/advisories/GHSA-55fx-f4gg-cfhj",
-            "https://nvd.nist.gov/vuln/detail/CVE-2026-78408",
-            "https://www.cve.org/CVERecord?id=CVE-2026-78408"
-          ],
-          "PublishedDate": "2026-09-02T16:17:23.687Z",
-          "LastModifiedDate": "2026-10-30T14:17:09.807Z"
         },
         {
           "VulnerabilityID": "CVE-2026-78410",
@@ -3082,7 +3011,12 @@
           ],
           "VendorSeverity": {
             "azure": 3,
-            "redhat": 3
+            "bottlerocket": 3,
+            "oracle-oval": 3,
+            "photon": 3,
+            "redhat": 3,
+            "rocky": 3,
+            "ubuntu": 2
           },
           "CVSS": {
             "redhat": {
@@ -3091,15 +3025,41 @@
             }
           },
           "References": [
+            "http://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-2026-78410",
+            "https://access.redhat.com/errata/RHSA-2026:105061",
             "https://access.redhat.com/errata/RHSA-2026:63162",
+            "https://access.redhat.com/errata/RHSA-2026:93461",
+            "https://access.redhat.com/errata/RHSA-2026:95365",
             "https://access.redhat.com/security/cve/CVE-2026-78410",
+            "https://bugzilla.redhat.com/show_bug.cgi?id=2454956",
+            "https://bugzilla.redhat.com/show_bug.cgi?id=2494101",
+            "https://bugzilla.redhat.com/show_bug.cgi?id=2519646",
+            "https://bugzilla.redhat.com/show_bug.cgi?id=2519647",
+            "https://bugzilla.redhat.com/show_bug.cgi?id=2519648",
+            "https://bugzilla.redhat.com/show_bug.cgi?id=2521999",
+            "https://bugzilla.redhat.com/show_bug.cgi?id=2522497",
             "https://bugzilla.redhat.com/show_bug.cgi?id=2522684",
+            "https://bugzilla.redhat.com/show_bug.cgi?id=2552551",
+            "https://creativecommons.org/licenses/by/4.0/",
+            "https://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-2026-13595",
+            "https://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-2026-27456",
+            "https://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-2026-53612",
+            "https://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-2026-53613",
+            "https://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-2026-53614",
+            "https://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-2026-53615",
+            "https://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-2026-76642",
+            "https://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-2026-78408",
+            "https://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-2026-78410",
+            "https://errata.rockylinux.org/RLSA-2026:93461",
+            "https://github.com/bottlerocket-os/bottlerocket-core-kit/blob/develop/advisories/18.0.0/BRSA-ldtjz3bcx3qo.toml",
             "https://github.com/util-linux/util-linux/security/advisories/GHSA-rh77-686x-2f2m",
+            "https://linux.oracle.com/cve/CVE-2026-78410.html",
+            "https://linux.oracle.com/errata/ELSA-2026-93461.html",
             "https://nvd.nist.gov/vuln/detail/CVE-2026-78410",
             "https://www.cve.org/CVERecord?id=CVE-2026-78410"
           ],
           "PublishedDate": "2026-09-02T16:17:23.983Z",
-          "LastModifiedDate": "2026-10-30T14:17:10Z"
+          "LastModifiedDate": "2026-11-30T18:19:58.773Z"
         },
         {
           "VulnerabilityID": "CVE-2026-16742",
@@ -3312,7 +3272,11 @@
             "CWE-367"
           ],
           "VendorSeverity": {
+            "alma": 3,
+            "azure": 3,
+            "oracle-oval": 3,
             "redhat": 3,
+            "rocky": 3,
             "ubuntu": 2
           },
           "CVSS": {
@@ -3322,7 +3286,19 @@
             }
           },
           "References": [
+            "https://access.redhat.com/errata/RHSA-2026:96212",
+            "https://access.redhat.com/errata/RHSA-2026:97522",
             "https://access.redhat.com/security/cve/CVE-2026-53613",
+            "https://bugzilla.redhat.com/2494101",
+            "https://bugzilla.redhat.com/2519646",
+            "https://bugzilla.redhat.com/2552551",
+            "https://bugzilla.redhat.com/show_bug.cgi?id=2494101",
+            "https://bugzilla.redhat.com/show_bug.cgi?id=2519646",
+            "https://creativecommons.org/licenses/by/4.0/",
+            "https://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-2026-13595",
+            "https://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-2026-53613",
+            "https://errata.almalinux.org/8/ALSA-2026-96212.html",
+            "https://errata.rockylinux.org/RLSA-2026:97522",
             "https://github.com/util-linux/util-linux/commit/0b010025a0e429bc80355c94db86a843395d49e2",
             "https://github.com/util-linux/util-linux/commit/0d3d55975aa3492c62fd345eac38f41cd166c0b0",
             "https://github.com/util-linux/util-linux/commit/2c773f336134acf016e639abb6f12ba7341fe4b8",
@@ -3337,6 +3313,8 @@
             "https://github.com/util-linux/util-linux/releases/tag/v2.42.2",
             "https://github.com/util-linux/util-linux/releases/tag/v2.42.4",
             "https://github.com/util-linux/util-linux/security/advisories/GHSA-8gj5-72r3-428g",
+            "https://linux.oracle.com/cve/CVE-2026-53613.html",
+            "https://linux.oracle.com/errata/ELSA-2026-97522.html",
             "https://nvd.nist.gov/vuln/detail/CVE-2026-53613",
             "https://ubuntu.com/security/notices/USN-8702-1",
             "https://www.cve.org/CVERecord?id=CVE-2026-53613"
@@ -3372,8 +3350,12 @@
             "CWE-190"
           ],
           "VendorSeverity": {
+            "alma": 3,
             "amazon": 3,
+            "azure": 3,
+            "oracle-oval": 3,
             "redhat": 3,
+            "rocky": 3,
             "ubuntu": 2
           },
           "CVSS": {
@@ -3383,121 +3365,27 @@
             }
           },
           "References": [
+            "https://access.redhat.com/errata/RHSA-2026:98519",
             "https://access.redhat.com/security/cve/CVE-2026-53615",
+            "https://bugzilla.redhat.com/2552551",
+            "https://bugzilla.redhat.com/show_bug.cgi?id=2552551",
+            "https://creativecommons.org/licenses/by/4.0/",
+            "https://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-2026-53615",
+            "https://errata.almalinux.org/9/ALSA-2026-98519.html",
+            "https://errata.rockylinux.org/RLSA-2026:98519",
             "https://github.com/util-linux/util-linux/commit/05c2dbadf34cc74192287f377904afaaf4061623",
             "https://github.com/util-linux/util-linux/commit/a2d858176b609ab5b8535021a3af9cd302d23d31",
             "https://github.com/util-linux/util-linux/commit/e9d544d013267ea86b70ee8ff78abd280e6641af",
             "https://github.com/util-linux/util-linux/releases/tag/v2.41.4",
             "https://github.com/util-linux/util-linux/security/advisories/GHSA-h4rw-gv36-wmp5",
+            "https://linux.oracle.com/cve/CVE-2026-53615.html",
+            "https://linux.oracle.com/errata/ELSA-2026-98630.html",
             "https://nvd.nist.gov/vuln/detail/CVE-2026-53615",
             "https://ubuntu.com/security/notices/USN-8702-1",
             "https://www.cve.org/CVERecord?id=CVE-2026-53615"
           ],
           "PublishedDate": "2026-10-14T16:17:46.07Z",
           "LastModifiedDate": "2026-10-16T16:00:33.533Z"
-        },
-        {
-          "VulnerabilityID": "CVE-2026-76642",
-          "PkgID": "libuuid1@2.38.1-5+deb12u1",
-          "PkgName": "libuuid1",
-          "PkgIdentifier": {
-            "PURL": "pkg:deb/debian/libuuid1@2.38.1-5%2Bdeb12u1?arch=amd64&distro=debian-12.6",
-            "UID": "b2afc92b903adfdf"
-          },
-          "InstalledVersion": "2.38.1-5+deb12u1",
-          "Status": "affected",
-          "Layer": {
-            "Digest": "sha256:e4fff0779e6ddd22366469f08626c3ab1884b5cbe1719b26da238c95f247b305",
-            "DiffID": "sha256:9853575bc4f955c5892dd64187538a6cd02dba6968eba9201854876a7a257034"
-          },
-          "PrimaryURL": "https://avd.aquasec.com/nvd/cve-2026-76642",
-          "DataSource": {
-            "ID": "debian",
-            "Name": "Debian Security Tracker",
-            "URL": "https://salsa.debian.org/security-tracker-team/security-tracker"
-          },
-          "Fingerprint": "sha256:0236dae9302569a2f600acec9506f6dd7bf604eb3d945a38fad660fa8f4f57d7",
-          "Title": "util-linux: util-linux: failed external mount helper still runs privileged X-mount post-hooks",
-          "Description": "util-linux versions through 2.41.5 and 2.42.2 fail to check mount helper exit status before running post-mount hooks, allowing unprivileged users to execute privileged operations on pre-existing filesystems. Attackers can exploit X-mount.idmap or X-mount.owner hooks to clone filesystems with inherited suid bits or modify target inode permissions after a helper fails, achieving privilege escalation.",
-          "Severity": "HIGH",
-          "CweIDs": [
-            "CWE-390"
-          ],
-          "VendorSeverity": {
-            "azure": 2,
-            "photon": 3,
-            "redhat": 3
-          },
-          "CVSS": {
-            "redhat": {
-              "V3Vector": "CVSS:3.1/AV:L/AC:L/PR:L/UI:N/S:U/C:H/I:H/A:H",
-              "V3Score": 7.8
-            }
-          },
-          "References": [
-            "https://access.redhat.com/security/cve/CVE-2026-76642",
-            "https://github.com/util-linux/util-linux",
-            "https://github.com/util-linux/util-linux/blob/v2.42.2/libmount/src/context_mount.c#L476",
-            "https://github.com/util-linux/util-linux/blob/v2.42.2/libmount/src/context_mount.c#L892",
-            "https://github.com/util-linux/util-linux/commit/1d14676ea70003e9f5b2a6a76af0cadb1190411a",
-            "https://github.com/util-linux/util-linux/commit/a15c00a9e545aa8b9cf6ec0f888ff6c7b3eaeedc",
-            "https://github.com/util-linux/util-linux/commit/f57cea130839c0af8dc0525274267ae4cfd66bbf",
-            "https://github.com/util-linux/util-linux/security/advisories/GHSA-m25x-3hj9-m26f",
-            "https://nvd.nist.gov/vuln/detail/CVE-2026-76642",
-            "https://www.cve.org/CVERecord?id=CVE-2026-76642",
-            "https://www.vulncheck.com/advisories/util-linux-libmount-privilege-escalation-via-failed-mount-helper"
-          ],
-          "PublishedDate": "2026-09-03T13:06:08.44Z",
-          "LastModifiedDate": "2026-09-24T20:28:01.78Z"
-        },
-        {
-          "VulnerabilityID": "CVE-2026-78408",
-          "PkgID": "libuuid1@2.38.1-5+deb12u1",
-          "PkgName": "libuuid1",
-          "PkgIdentifier": {
-            "PURL": "pkg:deb/debian/libuuid1@2.38.1-5%2Bdeb12u1?arch=amd64&distro=debian-12.6",
-            "UID": "b2afc92b903adfdf"
-          },
-          "InstalledVersion": "2.38.1-5+deb12u1",
-          "Status": "affected",
-          "Layer": {
-            "Digest": "sha256:e4fff0779e6ddd22366469f08626c3ab1884b5cbe1719b26da238c95f247b305",
-            "DiffID": "sha256:9853575bc4f955c5892dd64187538a6cd02dba6968eba9201854876a7a257034"
-          },
-          "PrimaryURL": "https://avd.aquasec.com/nvd/cve-2026-78408",
-          "DataSource": {
-            "ID": "debian",
-            "Name": "Debian Security Tracker",
-            "URL": "https://salsa.debian.org/security-tracker-team/security-tracker"
-          },
-          "Fingerprint": "sha256:b8d46bb751a081f746b566332abed5613c50d5e98c3c29ace6c4eb2a8b5000b2",
-          "Title": "util-linux: util-linux: nsenter --join-cgroup leaks root cgroup migration authority",
-          "Description": "The nsenter --join-cgroup option opens the target cgroup.procs file as root and leaves that file descriptor open across later namespace and credential changes and across execve(). Because the kernel checks later cgroup migrations using the credentials from the original open, a program run in an attacker-controlled target can inherit root's ability to move host processes between cgroups. After a privileged operator uses --join-cgroup against that target, an unprivileged user can migrate and terminate unrelated root processes.",
-          "Severity": "HIGH",
-          "CweIDs": [
-            "CWE-775"
-          ],
-          "VendorSeverity": {
-            "azure": 3,
-            "redhat": 3
-          },
-          "CVSS": {
-            "redhat": {
-              "V3Vector": "CVSS:3.1/AV:L/AC:L/PR:L/UI:R/S:C/C:N/I:H/A:H",
-              "V3Score": 7.9
-            }
-          },
-          "References": [
-            "http://www.openwall.com/lists/oss-security/2026/09/05/2",
-            "https://access.redhat.com/errata/RHSA-2026:63162",
-            "https://access.redhat.com/security/cve/CVE-2026-78408",
-            "https://bugzilla.redhat.com/show_bug.cgi?id=2522497",
-            "https://github.com/util-linux/util-linux/security/advisories/GHSA-55fx-f4gg-cfhj",
-            "https://nvd.nist.gov/vuln/detail/CVE-2026-78408",
-            "https://www.cve.org/CVERecord?id=CVE-2026-78408"
-          ],
-          "PublishedDate": "2026-09-02T16:17:23.687Z",
-          "LastModifiedDate": "2026-10-30T14:17:09.807Z"
         },
         {
           "VulnerabilityID": "CVE-2026-78410",
@@ -3528,7 +3416,12 @@
           ],
           "VendorSeverity": {
             "azure": 3,
-            "redhat": 3
+            "bottlerocket": 3,
+            "oracle-oval": 3,
+            "photon": 3,
+            "redhat": 3,
+            "rocky": 3,
+            "ubuntu": 2
           },
           "CVSS": {
             "redhat": {
@@ -3537,15 +3430,92 @@
             }
           },
           "References": [
+            "http://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-2026-78410",
+            "https://access.redhat.com/errata/RHSA-2026:105061",
             "https://access.redhat.com/errata/RHSA-2026:63162",
+            "https://access.redhat.com/errata/RHSA-2026:93461",
+            "https://access.redhat.com/errata/RHSA-2026:95365",
             "https://access.redhat.com/security/cve/CVE-2026-78410",
+            "https://bugzilla.redhat.com/show_bug.cgi?id=2454956",
+            "https://bugzilla.redhat.com/show_bug.cgi?id=2494101",
+            "https://bugzilla.redhat.com/show_bug.cgi?id=2519646",
+            "https://bugzilla.redhat.com/show_bug.cgi?id=2519647",
+            "https://bugzilla.redhat.com/show_bug.cgi?id=2519648",
+            "https://bugzilla.redhat.com/show_bug.cgi?id=2521999",
+            "https://bugzilla.redhat.com/show_bug.cgi?id=2522497",
             "https://bugzilla.redhat.com/show_bug.cgi?id=2522684",
+            "https://bugzilla.redhat.com/show_bug.cgi?id=2552551",
+            "https://creativecommons.org/licenses/by/4.0/",
+            "https://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-2026-13595",
+            "https://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-2026-27456",
+            "https://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-2026-53612",
+            "https://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-2026-53613",
+            "https://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-2026-53614",
+            "https://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-2026-53615",
+            "https://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-2026-76642",
+            "https://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-2026-78408",
+            "https://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-2026-78410",
+            "https://errata.rockylinux.org/RLSA-2026:93461",
+            "https://github.com/bottlerocket-os/bottlerocket-core-kit/blob/develop/advisories/18.0.0/BRSA-ldtjz3bcx3qo.toml",
             "https://github.com/util-linux/util-linux/security/advisories/GHSA-rh77-686x-2f2m",
+            "https://linux.oracle.com/cve/CVE-2026-78410.html",
+            "https://linux.oracle.com/errata/ELSA-2026-93461.html",
             "https://nvd.nist.gov/vuln/detail/CVE-2026-78410",
             "https://www.cve.org/CVERecord?id=CVE-2026-78410"
           ],
           "PublishedDate": "2026-09-02T16:17:23.983Z",
-          "LastModifiedDate": "2026-10-30T14:17:10Z"
+          "LastModifiedDate": "2026-11-30T18:19:58.773Z"
+        },
+        {
+          "VulnerabilityID": "CVE-2026-124851",
+          "VendorIDs": [
+            "DLA-4946-1"
+          ],
+          "PkgID": "libzstd1@1.5.4+dfsg2-5",
+          "PkgName": "libzstd1",
+          "PkgIdentifier": {
+            "PURL": "pkg:deb/debian/libzstd1@1.5.4%2Bdfsg2-5?arch=amd64&distro=debian-12.6",
+            "UID": "28db89e6764790c0"
+          },
+          "InstalledVersion": "1.5.4+dfsg2-5",
+          "FixedVersion": "1.5.4+dfsg2-5+deb12u1",
+          "Status": "fixed",
+          "Layer": {
+            "Digest": "sha256:e4fff0779e6ddd22366469f08626c3ab1884b5cbe1719b26da238c95f247b305",
+            "DiffID": "sha256:9853575bc4f955c5892dd64187538a6cd02dba6968eba9201854876a7a257034"
+          },
+          "PrimaryURL": "https://avd.aquasec.com/nvd/cve-2026-124851",
+          "DataSource": {
+            "ID": "debian",
+            "Name": "Debian Security Tracker",
+            "URL": "https://salsa.debian.org/security-tracker-team/security-tracker"
+          },
+          "Fingerprint": "sha256:dd60fa56de0749e12fe50295b7c998b18c04fc00b6e39050fe941302bd0e82c8",
+          "Title": "zstd: Zstandard Information Disclosure via Uninitialized Buffer",
+          "Description": "An information disclosure vulnerability in Zstandard versions 1.5.1 through 1.5.7 allows specially crafted compressed data to expose the contents of an internal buffer through decompressed output. The buffer is 64 KiB in the default configuration and may contain uninitialized memory or literals from earlier decompressions performed using the same decompression context. An attacker who can submit compressed data and observe the resulting output can recover the buffer's contents.",
+          "Severity": "HIGH",
+          "CweIDs": [
+            "CWE-226"
+          ],
+          "VendorSeverity": {
+            "redhat": 3
+          },
+          "CVSS": {
+            "redhat": {
+              "V3Vector": "CVSS:3.1/AV:N/AC:H/PR:L/UI:N/S:U/C:H/I:H/A:H",
+              "V3Score": 7.5
+            }
+          },
+          "References": [
+            "http://www.openwall.com/lists/oss-security/2026/11/24/1",
+            "https://access.redhat.com/security/cve/CVE-2026-124851",
+            "https://lists.debian.org/debian-lts-announce/2026/11/msg00073.html",
+            "https://nvd.nist.gov/vuln/detail/CVE-2026-124851",
+            "https://www.cve.org/CVERecord?id=CVE-2026-124851",
+            "https://www.facebook.com/security/advisories/cve-2026-124851"
+          ],
+          "PublishedDate": "2026-11-24T00:17:28.767Z",
+          "LastModifiedDate": "2026-11-30T15:17:15.763Z"
         },
         {
           "VulnerabilityID": "CVE-2026-53613",
@@ -3575,7 +3545,11 @@
             "CWE-367"
           ],
           "VendorSeverity": {
+            "alma": 3,
+            "azure": 3,
+            "oracle-oval": 3,
             "redhat": 3,
+            "rocky": 3,
             "ubuntu": 2
           },
           "CVSS": {
@@ -3585,7 +3559,19 @@
             }
           },
           "References": [
+            "https://access.redhat.com/errata/RHSA-2026:96212",
+            "https://access.redhat.com/errata/RHSA-2026:97522",
             "https://access.redhat.com/security/cve/CVE-2026-53613",
+            "https://bugzilla.redhat.com/2494101",
+            "https://bugzilla.redhat.com/2519646",
+            "https://bugzilla.redhat.com/2552551",
+            "https://bugzilla.redhat.com/show_bug.cgi?id=2494101",
+            "https://bugzilla.redhat.com/show_bug.cgi?id=2519646",
+            "https://creativecommons.org/licenses/by/4.0/",
+            "https://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-2026-13595",
+            "https://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-2026-53613",
+            "https://errata.almalinux.org/8/ALSA-2026-96212.html",
+            "https://errata.rockylinux.org/RLSA-2026:97522",
             "https://github.com/util-linux/util-linux/commit/0b010025a0e429bc80355c94db86a843395d49e2",
             "https://github.com/util-linux/util-linux/commit/0d3d55975aa3492c62fd345eac38f41cd166c0b0",
             "https://github.com/util-linux/util-linux/commit/2c773f336134acf016e639abb6f12ba7341fe4b8",
@@ -3600,6 +3586,8 @@
             "https://github.com/util-linux/util-linux/releases/tag/v2.42.2",
             "https://github.com/util-linux/util-linux/releases/tag/v2.42.4",
             "https://github.com/util-linux/util-linux/security/advisories/GHSA-8gj5-72r3-428g",
+            "https://linux.oracle.com/cve/CVE-2026-53613.html",
+            "https://linux.oracle.com/errata/ELSA-2026-97522.html",
             "https://nvd.nist.gov/vuln/detail/CVE-2026-53613",
             "https://ubuntu.com/security/notices/USN-8702-1",
             "https://www.cve.org/CVERecord?id=CVE-2026-53613"
@@ -3635,8 +3623,12 @@
             "CWE-190"
           ],
           "VendorSeverity": {
+            "alma": 3,
             "amazon": 3,
+            "azure": 3,
+            "oracle-oval": 3,
             "redhat": 3,
+            "rocky": 3,
             "ubuntu": 2
           },
           "CVSS": {
@@ -3646,121 +3638,27 @@
             }
           },
           "References": [
+            "https://access.redhat.com/errata/RHSA-2026:98519",
             "https://access.redhat.com/security/cve/CVE-2026-53615",
+            "https://bugzilla.redhat.com/2552551",
+            "https://bugzilla.redhat.com/show_bug.cgi?id=2552551",
+            "https://creativecommons.org/licenses/by/4.0/",
+            "https://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-2026-53615",
+            "https://errata.almalinux.org/9/ALSA-2026-98519.html",
+            "https://errata.rockylinux.org/RLSA-2026:98519",
             "https://github.com/util-linux/util-linux/commit/05c2dbadf34cc74192287f377904afaaf4061623",
             "https://github.com/util-linux/util-linux/commit/a2d858176b609ab5b8535021a3af9cd302d23d31",
             "https://github.com/util-linux/util-linux/commit/e9d544d013267ea86b70ee8ff78abd280e6641af",
             "https://github.com/util-linux/util-linux/releases/tag/v2.41.4",
             "https://github.com/util-linux/util-linux/security/advisories/GHSA-h4rw-gv36-wmp5",
+            "https://linux.oracle.com/cve/CVE-2026-53615.html",
+            "https://linux.oracle.com/errata/ELSA-2026-98630.html",
             "https://nvd.nist.gov/vuln/detail/CVE-2026-53615",
             "https://ubuntu.com/security/notices/USN-8702-1",
             "https://www.cve.org/CVERecord?id=CVE-2026-53615"
           ],
           "PublishedDate": "2026-10-14T16:17:46.07Z",
           "LastModifiedDate": "2026-10-16T16:00:33.533Z"
-        },
-        {
-          "VulnerabilityID": "CVE-2026-76642",
-          "PkgID": "mount@2.38.1-5+deb12u1",
-          "PkgName": "mount",
-          "PkgIdentifier": {
-            "PURL": "pkg:deb/debian/mount@2.38.1-5%2Bdeb12u1?arch=amd64&distro=debian-12.6",
-            "UID": "2fe84177601305d0"
-          },
-          "InstalledVersion": "2.38.1-5+deb12u1",
-          "Status": "affected",
-          "Layer": {
-            "Digest": "sha256:e4fff0779e6ddd22366469f08626c3ab1884b5cbe1719b26da238c95f247b305",
-            "DiffID": "sha256:9853575bc4f955c5892dd64187538a6cd02dba6968eba9201854876a7a257034"
-          },
-          "PrimaryURL": "https://avd.aquasec.com/nvd/cve-2026-76642",
-          "DataSource": {
-            "ID": "debian",
-            "Name": "Debian Security Tracker",
-            "URL": "https://salsa.debian.org/security-tracker-team/security-tracker"
-          },
-          "Fingerprint": "sha256:98d33d7e2c2a95493caf365f8550a592a6f087fc7ac73c2570aa47e9ca1a85e4",
-          "Title": "util-linux: util-linux: failed external mount helper still runs privileged X-mount post-hooks",
-          "Description": "util-linux versions through 2.41.5 and 2.42.2 fail to check mount helper exit status before running post-mount hooks, allowing unprivileged users to execute privileged operations on pre-existing filesystems. Attackers can exploit X-mount.idmap or X-mount.owner hooks to clone filesystems with inherited suid bits or modify target inode permissions after a helper fails, achieving privilege escalation.",
-          "Severity": "HIGH",
-          "CweIDs": [
-            "CWE-390"
-          ],
-          "VendorSeverity": {
-            "azure": 2,
-            "photon": 3,
-            "redhat": 3
-          },
-          "CVSS": {
-            "redhat": {
-              "V3Vector": "CVSS:3.1/AV:L/AC:L/PR:L/UI:N/S:U/C:H/I:H/A:H",
-              "V3Score": 7.8
-            }
-          },
-          "References": [
-            "https://access.redhat.com/security/cve/CVE-2026-76642",
-            "https://github.com/util-linux/util-linux",
-            "https://github.com/util-linux/util-linux/blob/v2.42.2/libmount/src/context_mount.c#L476",
-            "https://github.com/util-linux/util-linux/blob/v2.42.2/libmount/src/context_mount.c#L892",
-            "https://github.com/util-linux/util-linux/commit/1d14676ea70003e9f5b2a6a76af0cadb1190411a",
-            "https://github.com/util-linux/util-linux/commit/a15c00a9e545aa8b9cf6ec0f888ff6c7b3eaeedc",
-            "https://github.com/util-linux/util-linux/commit/f57cea130839c0af8dc0525274267ae4cfd66bbf",
-            "https://github.com/util-linux/util-linux/security/advisories/GHSA-m25x-3hj9-m26f",
-            "https://nvd.nist.gov/vuln/detail/CVE-2026-76642",
-            "https://www.cve.org/CVERecord?id=CVE-2026-76642",
-            "https://www.vulncheck.com/advisories/util-linux-libmount-privilege-escalation-via-failed-mount-helper"
-          ],
-          "PublishedDate": "2026-09-03T13:06:08.44Z",
-          "LastModifiedDate": "2026-09-24T20:28:01.78Z"
-        },
-        {
-          "VulnerabilityID": "CVE-2026-78408",
-          "PkgID": "mount@2.38.1-5+deb12u1",
-          "PkgName": "mount",
-          "PkgIdentifier": {
-            "PURL": "pkg:deb/debian/mount@2.38.1-5%2Bdeb12u1?arch=amd64&distro=debian-12.6",
-            "UID": "2fe84177601305d0"
-          },
-          "InstalledVersion": "2.38.1-5+deb12u1",
-          "Status": "affected",
-          "Layer": {
-            "Digest": "sha256:e4fff0779e6ddd22366469f08626c3ab1884b5cbe1719b26da238c95f247b305",
-            "DiffID": "sha256:9853575bc4f955c5892dd64187538a6cd02dba6968eba9201854876a7a257034"
-          },
-          "PrimaryURL": "https://avd.aquasec.com/nvd/cve-2026-78408",
-          "DataSource": {
-            "ID": "debian",
-            "Name": "Debian Security Tracker",
-            "URL": "https://salsa.debian.org/security-tracker-team/security-tracker"
-          },
-          "Fingerprint": "sha256:59cc228a1194e21fb4550c7b1df653f0971d4abb2e5c47219197762b86cb6ffd",
-          "Title": "util-linux: util-linux: nsenter --join-cgroup leaks root cgroup migration authority",
-          "Description": "The nsenter --join-cgroup option opens the target cgroup.procs file as root and leaves that file descriptor open across later namespace and credential changes and across execve(). Because the kernel checks later cgroup migrations using the credentials from the original open, a program run in an attacker-controlled target can inherit root's ability to move host processes between cgroups. After a privileged operator uses --join-cgroup against that target, an unprivileged user can migrate and terminate unrelated root processes.",
-          "Severity": "HIGH",
-          "CweIDs": [
-            "CWE-775"
-          ],
-          "VendorSeverity": {
-            "azure": 3,
-            "redhat": 3
-          },
-          "CVSS": {
-            "redhat": {
-              "V3Vector": "CVSS:3.1/AV:L/AC:L/PR:L/UI:R/S:C/C:N/I:H/A:H",
-              "V3Score": 7.9
-            }
-          },
-          "References": [
-            "http://www.openwall.com/lists/oss-security/2026/09/05/2",
-            "https://access.redhat.com/errata/RHSA-2026:63162",
-            "https://access.redhat.com/security/cve/CVE-2026-78408",
-            "https://bugzilla.redhat.com/show_bug.cgi?id=2522497",
-            "https://github.com/util-linux/util-linux/security/advisories/GHSA-55fx-f4gg-cfhj",
-            "https://nvd.nist.gov/vuln/detail/CVE-2026-78408",
-            "https://www.cve.org/CVERecord?id=CVE-2026-78408"
-          ],
-          "PublishedDate": "2026-09-02T16:17:23.687Z",
-          "LastModifiedDate": "2026-10-30T14:17:09.807Z"
         },
         {
           "VulnerabilityID": "CVE-2026-78410",
@@ -3791,7 +3689,12 @@
           ],
           "VendorSeverity": {
             "azure": 3,
-            "redhat": 3
+            "bottlerocket": 3,
+            "oracle-oval": 3,
+            "photon": 3,
+            "redhat": 3,
+            "rocky": 3,
+            "ubuntu": 2
           },
           "CVSS": {
             "redhat": {
@@ -3800,15 +3703,41 @@
             }
           },
           "References": [
+            "http://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-2026-78410",
+            "https://access.redhat.com/errata/RHSA-2026:105061",
             "https://access.redhat.com/errata/RHSA-2026:63162",
+            "https://access.redhat.com/errata/RHSA-2026:93461",
+            "https://access.redhat.com/errata/RHSA-2026:95365",
             "https://access.redhat.com/security/cve/CVE-2026-78410",
+            "https://bugzilla.redhat.com/show_bug.cgi?id=2454956",
+            "https://bugzilla.redhat.com/show_bug.cgi?id=2494101",
+            "https://bugzilla.redhat.com/show_bug.cgi?id=2519646",
+            "https://bugzilla.redhat.com/show_bug.cgi?id=2519647",
+            "https://bugzilla.redhat.com/show_bug.cgi?id=2519648",
+            "https://bugzilla.redhat.com/show_bug.cgi?id=2521999",
+            "https://bugzilla.redhat.com/show_bug.cgi?id=2522497",
             "https://bugzilla.redhat.com/show_bug.cgi?id=2522684",
+            "https://bugzilla.redhat.com/show_bug.cgi?id=2552551",
+            "https://creativecommons.org/licenses/by/4.0/",
+            "https://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-2026-13595",
+            "https://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-2026-27456",
+            "https://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-2026-53612",
+            "https://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-2026-53613",
+            "https://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-2026-53614",
+            "https://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-2026-53615",
+            "https://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-2026-76642",
+            "https://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-2026-78408",
+            "https://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-2026-78410",
+            "https://errata.rockylinux.org/RLSA-2026:93461",
+            "https://github.com/bottlerocket-os/bottlerocket-core-kit/blob/develop/advisories/18.0.0/BRSA-ldtjz3bcx3qo.toml",
             "https://github.com/util-linux/util-linux/security/advisories/GHSA-rh77-686x-2f2m",
+            "https://linux.oracle.com/cve/CVE-2026-78410.html",
+            "https://linux.oracle.com/errata/ELSA-2026-93461.html",
             "https://nvd.nist.gov/vuln/detail/CVE-2026-78410",
             "https://www.cve.org/CVERecord?id=CVE-2026-78410"
           ],
           "PublishedDate": "2026-09-02T16:17:23.983Z",
-          "LastModifiedDate": "2026-10-30T14:17:10Z"
+          "LastModifiedDate": "2026-11-30T18:19:58.773Z"
         },
         {
           "VulnerabilityID": "CVE-2025-69720",
@@ -4012,6 +3941,7 @@
             "alma": 2,
             "amazon": 2,
             "azure": 2,
+            "julia": 4,
             "nvd": 4,
             "oracle-oval": 2,
             "photon": 4,
@@ -4020,6 +3950,10 @@
             "ubuntu": 2
           },
           "CVSS": {
+            "julia": {
+              "V3Vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:H/A:H",
+              "V3Score": 9.1
+            },
             "nvd": {
               "V3Vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:H/A:H",
               "V3Score": 9.1
@@ -4032,14 +3966,14 @@
           "References": [
             "http://www.openwall.com/lists/oss-security/2026/07/13/5",
             "https://access.redhat.com/errata/RHSA-2026:67155",
-            "https://access.redhat.com/errata/RHSA-2026:67156",
             "https://access.redhat.com/security/cve/CVE-2026-13221",
             "https://bugzilla.redhat.com/2499727",
             "https://bugzilla.redhat.com/show_bug.cgi?id=2499727",
+            "https://cert-portal.siemens.com/productcert/html/ssa-457936.html",
             "https://creativecommons.org/licenses/by/4.0/",
             "https://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-2026-13221",
             "https://errata.almalinux.org/9/ALSA-2026-67155.html",
-            "https://errata.rockylinux.org/RLSA-2026:67156",
+            "https://errata.rockylinux.org/RLSA-2026:67155",
             "https://github.com/Perl/perl5/commit/03f74bbbd3a68350d926ee93d56ee4808c28c4c7.patch",
             "https://github.com/Perl/perl5/issues/23388",
             "https://linux.oracle.com/cve/CVE-2026-13221.html",
@@ -4052,7 +3986,7 @@
             "https://www.cve.org/CVERecord?id=CVE-2026-13221"
           ],
           "PublishedDate": "2026-07-13T17:16:48.923Z",
-          "LastModifiedDate": "2026-10-24T22:10:00.21Z"
+          "LastModifiedDate": "2026-11-10T13:18:25.89Z"
         },
         {
           "VulnerabilityID": "CVE-2026-42496",
@@ -4115,10 +4049,11 @@
             "https://access.redhat.com/security/cve/CVE-2026-42496",
             "https://bugzilla.redhat.com/2481314",
             "https://bugzilla.redhat.com/show_bug.cgi?id=2481314",
+            "https://cert-portal.siemens.com/productcert/html/ssa-457936.html",
             "https://creativecommons.org/licenses/by/4.0/",
             "https://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-2026-42496",
             "https://errata.almalinux.org/9/ALSA-2026-30856.html",
-            "https://errata.rockylinux.org/RLSA-2026:30857",
+            "https://errata.rockylinux.org/RLSA-2026:30856",
             "https://github.com/jib/archive-tar-new/commit/17c873492a05eddc0de18c1485e0b2cccd5a9158.patch",
             "https://linux.oracle.com/cve/CVE-2026-42496.html",
             "https://linux.oracle.com/errata/ELSA-2026-30857.html",
@@ -4131,7 +4066,7 @@
             "https://www.cve.org/CVERecord?id=CVE-2026-42497"
           ],
           "PublishedDate": "2026-05-26T02:16:40.13Z",
-          "LastModifiedDate": "2026-07-24T10:10:00.197Z"
+          "LastModifiedDate": "2026-11-10T13:19:07.123Z"
         },
         {
           "VulnerabilityID": "CVE-2026-8376",
@@ -4168,12 +4103,17 @@
           "VendorSeverity": {
             "amazon": 2,
             "azure": 2,
+            "julia": 4,
             "nvd": 4,
             "photon": 4,
             "redhat": 2,
             "ubuntu": 2
           },
           "CVSS": {
+            "julia": {
+              "V3Vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:H",
+              "V3Score": 9.8
+            },
             "nvd": {
               "V3Vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:H",
               "V3Score": 9.8
@@ -4186,6 +4126,7 @@
           "References": [
             "http://www.openwall.com/lists/oss-security/2026/05/26/1",
             "https://access.redhat.com/security/cve/CVE-2026-8376",
+            "https://cert-portal.siemens.com/productcert/html/ssa-457936.html",
             "https://github.com/Perl/perl5/commit/5e7f119eb2bb1181be908701f22bf7068e722f1c.patch",
             "https://github.com/Perl/perl5/pull/24433",
             "https://nvd.nist.gov/vuln/detail/CVE-2026-8376",
@@ -4193,7 +4134,7 @@
             "https://www.cve.org/CVERecord?id=CVE-2026-8376"
           ],
           "PublishedDate": "2026-05-26T00:16:57.15Z",
-          "LastModifiedDate": "2026-09-08T22:19:18.373Z"
+          "LastModifiedDate": "2026-11-10T13:19:41.447Z"
         },
         {
           "VulnerabilityID": "CVE-2023-31484",
@@ -4228,6 +4169,7 @@
             "alma": 2,
             "amazon": 3,
             "cbl-mariner": 3,
+            "julia": 3,
             "nvd": 3,
             "oracle-oval": 2,
             "redhat": 2,
@@ -4235,6 +4177,10 @@
             "ubuntu": 2
           },
           "CVSS": {
+            "julia": {
+              "V3Vector": "CVSS:3.1/AV:N/AC:H/PR:N/UI:N/S:U/C:H/I:H/A:H",
+              "V3Score": 8.1
+            },
             "nvd": {
               "V3Vector": "CVSS:3.1/AV:N/AC:H/PR:N/UI:N/S:U/C:H/I:H/A:H",
               "V3Score": 8.1
@@ -4311,6 +4257,7 @@
           "VendorSeverity": {
             "azure": 3,
             "cbl-mariner": 3,
+            "julia": 3,
             "oracle-oval": 3,
             "photon": 3,
             "redhat": 3,
@@ -4318,6 +4265,10 @@
             "ubuntu": 2
           },
           "CVSS": {
+            "julia": {
+              "V3Vector": "CVSS:3.1/AV:L/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:H",
+              "V3Score": 8.4
+            },
             "redhat": {
               "V3Vector": "CVSS:3.1/AV:L/AC:L/PR:N/UI:N/S:U/C:L/I:L/A:H",
               "V3Score": 7.3
@@ -4334,6 +4285,7 @@
             "https://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-2024-56406",
             "https://errata.rockylinux.org/RLSA-2025:7500",
             "https://github.com/Perl/perl5/commit/87f42aa0e0096e9a346c9672aa3a0bd3bef8c1dd.patch",
+            "https://github.com/advisories/GHSA-p6jf-pv8c-623c",
             "https://linux.oracle.com/cve/CVE-2024-56406.html",
             "https://linux.oracle.com/errata/ELSA-2025-7500.html",
             "https://metacpan.org/release/SHAY/perl-5.38.4/changes",
@@ -4398,6 +4350,7 @@
           },
           "References": [
             "https://access.redhat.com/security/cve/CVE-2026-42497",
+            "https://cert-portal.siemens.com/productcert/html/ssa-457936.html",
             "https://github.com/jib/archive-tar-new/commit/17c873492a05eddc0de18c1485e0b2cccd5a9158.patch",
             "https://lists.security.metacpan.org/cve-announce/msg/40396457/",
             "https://metacpan.org/release/BINGOS/Archive-Tar-3.08/changes",
@@ -4406,7 +4359,7 @@
             "https://www.cve.org/CVERecord?id=CVE-2026-42497"
           ],
           "PublishedDate": "2026-05-26T02:16:40.25Z",
-          "LastModifiedDate": "2026-07-24T11:10:00.17Z"
+          "LastModifiedDate": "2026-11-10T13:19:07.687Z"
         },
         {
           "VulnerabilityID": "CVE-2026-48962",
@@ -4473,10 +4426,11 @@
             "https://access.redhat.com/security/cve/CVE-2026-48962",
             "https://bugzilla.redhat.com/2481767",
             "https://bugzilla.redhat.com/show_bug.cgi?id=2481767",
+            "https://cert-portal.siemens.com/productcert/html/ssa-457936.html",
             "https://creativecommons.org/licenses/by/4.0/",
             "https://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-2026-48962",
             "https://errata.almalinux.org/9/ALSA-2026-30859.html",
-            "https://errata.rockylinux.org/RLSA-2026:30860",
+            "https://errata.rockylinux.org/RLSA-2026:30859",
             "https://github.com/pmqs/IO-Compress/commit/f2db247bf90d4cc7ee2710be384946081f3b4610.patch",
             "https://linux.oracle.com/cve/CVE-2026-48962.html",
             "https://linux.oracle.com/errata/ELSA-2026-30860.html",
@@ -4488,7 +4442,7 @@
             "https://www.cve.org/CVERecord?id=CVE-2026-48962"
           ],
           "PublishedDate": "2026-05-27T04:16:31.333Z",
-          "LastModifiedDate": "2026-08-05T13:23:22.46Z"
+          "LastModifiedDate": "2026-11-10T13:19:18.847Z"
         },
         {
           "VulnerabilityID": "CVE-2026-57432",
@@ -4526,12 +4480,17 @@
           "VendorSeverity": {
             "amazon": 2,
             "azure": 3,
+            "julia": 3,
             "nvd": 3,
             "photon": 3,
             "redhat": 2,
             "ubuntu": 2
           },
           "CVSS": {
+            "julia": {
+              "V3Vector": "CVSS:3.1/AV:L/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:H",
+              "V3Score": 8.4
+            },
             "nvd": {
               "V3Vector": "CVSS:3.1/AV:L/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:H",
               "V3Score": 8.4
@@ -4544,6 +4503,7 @@
           "References": [
             "http://www.openwall.com/lists/oss-security/2026/07/13/6",
             "https://access.redhat.com/security/cve/CVE-2026-57432",
+            "https://cert-portal.siemens.com/productcert/html/ssa-457936.html",
             "https://github.com/Perl/perl5/commit/40754edc72dd3e513d758153c0e2f0215897740e.patch",
             "https://github.com/Perl/perl5/commit/5f7eb6bbbe0510964e3fb1d6bb691e5445913e55.patch",
             "https://lists.security.metacpan.org/cve-announce/msg/41780102/",
@@ -4554,7 +4514,7 @@
             "https://www.cve.org/CVERecord?id=CVE-2026-57432"
           ],
           "PublishedDate": "2026-07-13T17:17:55.67Z",
-          "LastModifiedDate": "2026-10-24T22:10:00.21Z"
+          "LastModifiedDate": "2026-11-10T13:19:28.523Z"
         },
         {
           "VulnerabilityID": "CVE-2026-57433",
@@ -4602,6 +4562,7 @@
           "References": [
             "http://www.openwall.com/lists/oss-security/2026/07/13/7",
             "https://access.redhat.com/security/cve/CVE-2026-57433",
+            "https://cert-portal.siemens.com/productcert/html/ssa-457936.html",
             "https://github.com/Perl/perl5/commit/e4f681784bcdeaa91ff02a2fa4cdcae5c46779d7.patch",
             "https://lists.security.metacpan.org/cve-announce/msg/41780100/",
             "https://nvd.nist.gov/vuln/detail/CVE-2026-57433",
@@ -4611,7 +4572,7 @@
             "https://www.cve.org/CVERecord?id=CVE-2026-57433"
           ],
           "PublishedDate": "2026-07-13T17:17:55.783Z",
-          "LastModifiedDate": "2026-10-24T22:10:00.21Z"
+          "LastModifiedDate": "2026-11-10T13:19:28.753Z"
         },
         {
           "VulnerabilityID": "CVE-2026-9538",
@@ -4662,7 +4623,6 @@
           },
           "References": [
             "http://www.openwall.com/lists/oss-security/2026/05/26/4",
-            "https://access.redhat.com/errata/RHSA-2026:49523",
             "https://access.redhat.com/errata/RHSA-2026:49525",
             "https://access.redhat.com/security/cve/CVE-2026-9538",
             "https://bugzilla.redhat.com/2481315",
@@ -4670,7 +4630,7 @@
             "https://creativecommons.org/licenses/by/4.0/",
             "https://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-2026-9538",
             "https://errata.almalinux.org/9/ALSA-2026-49525.html",
-            "https://errata.rockylinux.org/RLSA-2026:49523",
+            "https://errata.rockylinux.org/RLSA-2026:49525",
             "https://github.com/jib/archive-tar-new/commit/f9af01426038e29d9578825a0cd3626946ab08c7.patch",
             "https://linux.oracle.com/cve/CVE-2026-9538.html",
             "https://linux.oracle.com/errata/ELSA-2026-49525.html",
@@ -4711,7 +4671,11 @@
             "CWE-367"
           ],
           "VendorSeverity": {
+            "alma": 3,
+            "azure": 3,
+            "oracle-oval": 3,
             "redhat": 3,
+            "rocky": 3,
             "ubuntu": 2
           },
           "CVSS": {
@@ -4721,7 +4685,19 @@
             }
           },
           "References": [
+            "https://access.redhat.com/errata/RHSA-2026:96212",
+            "https://access.redhat.com/errata/RHSA-2026:97522",
             "https://access.redhat.com/security/cve/CVE-2026-53613",
+            "https://bugzilla.redhat.com/2494101",
+            "https://bugzilla.redhat.com/2519646",
+            "https://bugzilla.redhat.com/2552551",
+            "https://bugzilla.redhat.com/show_bug.cgi?id=2494101",
+            "https://bugzilla.redhat.com/show_bug.cgi?id=2519646",
+            "https://creativecommons.org/licenses/by/4.0/",
+            "https://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-2026-13595",
+            "https://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-2026-53613",
+            "https://errata.almalinux.org/8/ALSA-2026-96212.html",
+            "https://errata.rockylinux.org/RLSA-2026:97522",
             "https://github.com/util-linux/util-linux/commit/0b010025a0e429bc80355c94db86a843395d49e2",
             "https://github.com/util-linux/util-linux/commit/0d3d55975aa3492c62fd345eac38f41cd166c0b0",
             "https://github.com/util-linux/util-linux/commit/2c773f336134acf016e639abb6f12ba7341fe4b8",
@@ -4736,6 +4712,8 @@
             "https://github.com/util-linux/util-linux/releases/tag/v2.42.2",
             "https://github.com/util-linux/util-linux/releases/tag/v2.42.4",
             "https://github.com/util-linux/util-linux/security/advisories/GHSA-8gj5-72r3-428g",
+            "https://linux.oracle.com/cve/CVE-2026-53613.html",
+            "https://linux.oracle.com/errata/ELSA-2026-97522.html",
             "https://nvd.nist.gov/vuln/detail/CVE-2026-53613",
             "https://ubuntu.com/security/notices/USN-8702-1",
             "https://www.cve.org/CVERecord?id=CVE-2026-53613"
@@ -4771,8 +4749,12 @@
             "CWE-190"
           ],
           "VendorSeverity": {
+            "alma": 3,
             "amazon": 3,
+            "azure": 3,
+            "oracle-oval": 3,
             "redhat": 3,
+            "rocky": 3,
             "ubuntu": 2
           },
           "CVSS": {
@@ -4782,121 +4764,27 @@
             }
           },
           "References": [
+            "https://access.redhat.com/errata/RHSA-2026:98519",
             "https://access.redhat.com/security/cve/CVE-2026-53615",
+            "https://bugzilla.redhat.com/2552551",
+            "https://bugzilla.redhat.com/show_bug.cgi?id=2552551",
+            "https://creativecommons.org/licenses/by/4.0/",
+            "https://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-2026-53615",
+            "https://errata.almalinux.org/9/ALSA-2026-98519.html",
+            "https://errata.rockylinux.org/RLSA-2026:98519",
             "https://github.com/util-linux/util-linux/commit/05c2dbadf34cc74192287f377904afaaf4061623",
             "https://github.com/util-linux/util-linux/commit/a2d858176b609ab5b8535021a3af9cd302d23d31",
             "https://github.com/util-linux/util-linux/commit/e9d544d013267ea86b70ee8ff78abd280e6641af",
             "https://github.com/util-linux/util-linux/releases/tag/v2.41.4",
             "https://github.com/util-linux/util-linux/security/advisories/GHSA-h4rw-gv36-wmp5",
+            "https://linux.oracle.com/cve/CVE-2026-53615.html",
+            "https://linux.oracle.com/errata/ELSA-2026-98630.html",
             "https://nvd.nist.gov/vuln/detail/CVE-2026-53615",
             "https://ubuntu.com/security/notices/USN-8702-1",
             "https://www.cve.org/CVERecord?id=CVE-2026-53615"
           ],
           "PublishedDate": "2026-10-14T16:17:46.07Z",
           "LastModifiedDate": "2026-10-16T16:00:33.533Z"
-        },
-        {
-          "VulnerabilityID": "CVE-2026-76642",
-          "PkgID": "util-linux@2.38.1-5+deb12u1",
-          "PkgName": "util-linux",
-          "PkgIdentifier": {
-            "PURL": "pkg:deb/debian/util-linux@2.38.1-5%2Bdeb12u1?arch=amd64&distro=debian-12.6",
-            "UID": "2e827986b6cb9362"
-          },
-          "InstalledVersion": "2.38.1-5+deb12u1",
-          "Status": "affected",
-          "Layer": {
-            "Digest": "sha256:e4fff0779e6ddd22366469f08626c3ab1884b5cbe1719b26da238c95f247b305",
-            "DiffID": "sha256:9853575bc4f955c5892dd64187538a6cd02dba6968eba9201854876a7a257034"
-          },
-          "PrimaryURL": "https://avd.aquasec.com/nvd/cve-2026-76642",
-          "DataSource": {
-            "ID": "debian",
-            "Name": "Debian Security Tracker",
-            "URL": "https://salsa.debian.org/security-tracker-team/security-tracker"
-          },
-          "Fingerprint": "sha256:04544b01dfc6e14a54552f751c813691db610795c59b2571fe3d1418c86a501b",
-          "Title": "util-linux: util-linux: failed external mount helper still runs privileged X-mount post-hooks",
-          "Description": "util-linux versions through 2.41.5 and 2.42.2 fail to check mount helper exit status before running post-mount hooks, allowing unprivileged users to execute privileged operations on pre-existing filesystems. Attackers can exploit X-mount.idmap or X-mount.owner hooks to clone filesystems with inherited suid bits or modify target inode permissions after a helper fails, achieving privilege escalation.",
-          "Severity": "HIGH",
-          "CweIDs": [
-            "CWE-390"
-          ],
-          "VendorSeverity": {
-            "azure": 2,
-            "photon": 3,
-            "redhat": 3
-          },
-          "CVSS": {
-            "redhat": {
-              "V3Vector": "CVSS:3.1/AV:L/AC:L/PR:L/UI:N/S:U/C:H/I:H/A:H",
-              "V3Score": 7.8
-            }
-          },
-          "References": [
-            "https://access.redhat.com/security/cve/CVE-2026-76642",
-            "https://github.com/util-linux/util-linux",
-            "https://github.com/util-linux/util-linux/blob/v2.42.2/libmount/src/context_mount.c#L476",
-            "https://github.com/util-linux/util-linux/blob/v2.42.2/libmount/src/context_mount.c#L892",
-            "https://github.com/util-linux/util-linux/commit/1d14676ea70003e9f5b2a6a76af0cadb1190411a",
-            "https://github.com/util-linux/util-linux/commit/a15c00a9e545aa8b9cf6ec0f888ff6c7b3eaeedc",
-            "https://github.com/util-linux/util-linux/commit/f57cea130839c0af8dc0525274267ae4cfd66bbf",
-            "https://github.com/util-linux/util-linux/security/advisories/GHSA-m25x-3hj9-m26f",
-            "https://nvd.nist.gov/vuln/detail/CVE-2026-76642",
-            "https://www.cve.org/CVERecord?id=CVE-2026-76642",
-            "https://www.vulncheck.com/advisories/util-linux-libmount-privilege-escalation-via-failed-mount-helper"
-          ],
-          "PublishedDate": "2026-09-03T13:06:08.44Z",
-          "LastModifiedDate": "2026-09-24T20:28:01.78Z"
-        },
-        {
-          "VulnerabilityID": "CVE-2026-78408",
-          "PkgID": "util-linux@2.38.1-5+deb12u1",
-          "PkgName": "util-linux",
-          "PkgIdentifier": {
-            "PURL": "pkg:deb/debian/util-linux@2.38.1-5%2Bdeb12u1?arch=amd64&distro=debian-12.6",
-            "UID": "2e827986b6cb9362"
-          },
-          "InstalledVersion": "2.38.1-5+deb12u1",
-          "Status": "affected",
-          "Layer": {
-            "Digest": "sha256:e4fff0779e6ddd22366469f08626c3ab1884b5cbe1719b26da238c95f247b305",
-            "DiffID": "sha256:9853575bc4f955c5892dd64187538a6cd02dba6968eba9201854876a7a257034"
-          },
-          "PrimaryURL": "https://avd.aquasec.com/nvd/cve-2026-78408",
-          "DataSource": {
-            "ID": "debian",
-            "Name": "Debian Security Tracker",
-            "URL": "https://salsa.debian.org/security-tracker-team/security-tracker"
-          },
-          "Fingerprint": "sha256:ec74d1a09ae3ad308d5e53513236a59f254a3fa5b5e41677d41923f4af90022a",
-          "Title": "util-linux: util-linux: nsenter --join-cgroup leaks root cgroup migration authority",
-          "Description": "The nsenter --join-cgroup option opens the target cgroup.procs file as root and leaves that file descriptor open across later namespace and credential changes and across execve(). Because the kernel checks later cgroup migrations using the credentials from the original open, a program run in an attacker-controlled target can inherit root's ability to move host processes between cgroups. After a privileged operator uses --join-cgroup against that target, an unprivileged user can migrate and terminate unrelated root processes.",
-          "Severity": "HIGH",
-          "CweIDs": [
-            "CWE-775"
-          ],
-          "VendorSeverity": {
-            "azure": 3,
-            "redhat": 3
-          },
-          "CVSS": {
-            "redhat": {
-              "V3Vector": "CVSS:3.1/AV:L/AC:L/PR:L/UI:R/S:C/C:N/I:H/A:H",
-              "V3Score": 7.9
-            }
-          },
-          "References": [
-            "http://www.openwall.com/lists/oss-security/2026/09/05/2",
-            "https://access.redhat.com/errata/RHSA-2026:63162",
-            "https://access.redhat.com/security/cve/CVE-2026-78408",
-            "https://bugzilla.redhat.com/show_bug.cgi?id=2522497",
-            "https://github.com/util-linux/util-linux/security/advisories/GHSA-55fx-f4gg-cfhj",
-            "https://nvd.nist.gov/vuln/detail/CVE-2026-78408",
-            "https://www.cve.org/CVERecord?id=CVE-2026-78408"
-          ],
-          "PublishedDate": "2026-09-02T16:17:23.687Z",
-          "LastModifiedDate": "2026-10-30T14:17:09.807Z"
         },
         {
           "VulnerabilityID": "CVE-2026-78410",
@@ -4927,7 +4815,12 @@
           ],
           "VendorSeverity": {
             "azure": 3,
-            "redhat": 3
+            "bottlerocket": 3,
+            "oracle-oval": 3,
+            "photon": 3,
+            "redhat": 3,
+            "rocky": 3,
+            "ubuntu": 2
           },
           "CVSS": {
             "redhat": {
@@ -4936,15 +4829,41 @@
             }
           },
           "References": [
+            "http://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-2026-78410",
+            "https://access.redhat.com/errata/RHSA-2026:105061",
             "https://access.redhat.com/errata/RHSA-2026:63162",
+            "https://access.redhat.com/errata/RHSA-2026:93461",
+            "https://access.redhat.com/errata/RHSA-2026:95365",
             "https://access.redhat.com/security/cve/CVE-2026-78410",
+            "https://bugzilla.redhat.com/show_bug.cgi?id=2454956",
+            "https://bugzilla.redhat.com/show_bug.cgi?id=2494101",
+            "https://bugzilla.redhat.com/show_bug.cgi?id=2519646",
+            "https://bugzilla.redhat.com/show_bug.cgi?id=2519647",
+            "https://bugzilla.redhat.com/show_bug.cgi?id=2519648",
+            "https://bugzilla.redhat.com/show_bug.cgi?id=2521999",
+            "https://bugzilla.redhat.com/show_bug.cgi?id=2522497",
             "https://bugzilla.redhat.com/show_bug.cgi?id=2522684",
+            "https://bugzilla.redhat.com/show_bug.cgi?id=2552551",
+            "https://creativecommons.org/licenses/by/4.0/",
+            "https://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-2026-13595",
+            "https://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-2026-27456",
+            "https://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-2026-53612",
+            "https://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-2026-53613",
+            "https://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-2026-53614",
+            "https://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-2026-53615",
+            "https://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-2026-76642",
+            "https://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-2026-78408",
+            "https://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-2026-78410",
+            "https://errata.rockylinux.org/RLSA-2026:93461",
+            "https://github.com/bottlerocket-os/bottlerocket-core-kit/blob/develop/advisories/18.0.0/BRSA-ldtjz3bcx3qo.toml",
             "https://github.com/util-linux/util-linux/security/advisories/GHSA-rh77-686x-2f2m",
+            "https://linux.oracle.com/cve/CVE-2026-78410.html",
+            "https://linux.oracle.com/errata/ELSA-2026-93461.html",
             "https://nvd.nist.gov/vuln/detail/CVE-2026-78410",
             "https://www.cve.org/CVERecord?id=CVE-2026-78410"
           ],
           "PublishedDate": "2026-09-02T16:17:23.983Z",
-          "LastModifiedDate": "2026-10-30T14:17:10Z"
+          "LastModifiedDate": "2026-11-30T18:19:58.773Z"
         },
         {
           "VulnerabilityID": "CVE-2026-53613",
@@ -4974,7 +4893,11 @@
             "CWE-367"
           ],
           "VendorSeverity": {
+            "alma": 3,
+            "azure": 3,
+            "oracle-oval": 3,
             "redhat": 3,
+            "rocky": 3,
             "ubuntu": 2
           },
           "CVSS": {
@@ -4984,7 +4907,19 @@
             }
           },
           "References": [
+            "https://access.redhat.com/errata/RHSA-2026:96212",
+            "https://access.redhat.com/errata/RHSA-2026:97522",
             "https://access.redhat.com/security/cve/CVE-2026-53613",
+            "https://bugzilla.redhat.com/2494101",
+            "https://bugzilla.redhat.com/2519646",
+            "https://bugzilla.redhat.com/2552551",
+            "https://bugzilla.redhat.com/show_bug.cgi?id=2494101",
+            "https://bugzilla.redhat.com/show_bug.cgi?id=2519646",
+            "https://creativecommons.org/licenses/by/4.0/",
+            "https://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-2026-13595",
+            "https://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-2026-53613",
+            "https://errata.almalinux.org/8/ALSA-2026-96212.html",
+            "https://errata.rockylinux.org/RLSA-2026:97522",
             "https://github.com/util-linux/util-linux/commit/0b010025a0e429bc80355c94db86a843395d49e2",
             "https://github.com/util-linux/util-linux/commit/0d3d55975aa3492c62fd345eac38f41cd166c0b0",
             "https://github.com/util-linux/util-linux/commit/2c773f336134acf016e639abb6f12ba7341fe4b8",
@@ -4999,6 +4934,8 @@
             "https://github.com/util-linux/util-linux/releases/tag/v2.42.2",
             "https://github.com/util-linux/util-linux/releases/tag/v2.42.4",
             "https://github.com/util-linux/util-linux/security/advisories/GHSA-8gj5-72r3-428g",
+            "https://linux.oracle.com/cve/CVE-2026-53613.html",
+            "https://linux.oracle.com/errata/ELSA-2026-97522.html",
             "https://nvd.nist.gov/vuln/detail/CVE-2026-53613",
             "https://ubuntu.com/security/notices/USN-8702-1",
             "https://www.cve.org/CVERecord?id=CVE-2026-53613"
@@ -5034,8 +4971,12 @@
             "CWE-190"
           ],
           "VendorSeverity": {
+            "alma": 3,
             "amazon": 3,
+            "azure": 3,
+            "oracle-oval": 3,
             "redhat": 3,
+            "rocky": 3,
             "ubuntu": 2
           },
           "CVSS": {
@@ -5045,121 +4986,27 @@
             }
           },
           "References": [
+            "https://access.redhat.com/errata/RHSA-2026:98519",
             "https://access.redhat.com/security/cve/CVE-2026-53615",
+            "https://bugzilla.redhat.com/2552551",
+            "https://bugzilla.redhat.com/show_bug.cgi?id=2552551",
+            "https://creativecommons.org/licenses/by/4.0/",
+            "https://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-2026-53615",
+            "https://errata.almalinux.org/9/ALSA-2026-98519.html",
+            "https://errata.rockylinux.org/RLSA-2026:98519",
             "https://github.com/util-linux/util-linux/commit/05c2dbadf34cc74192287f377904afaaf4061623",
             "https://github.com/util-linux/util-linux/commit/a2d858176b609ab5b8535021a3af9cd302d23d31",
             "https://github.com/util-linux/util-linux/commit/e9d544d013267ea86b70ee8ff78abd280e6641af",
             "https://github.com/util-linux/util-linux/releases/tag/v2.41.4",
             "https://github.com/util-linux/util-linux/security/advisories/GHSA-h4rw-gv36-wmp5",
+            "https://linux.oracle.com/cve/CVE-2026-53615.html",
+            "https://linux.oracle.com/errata/ELSA-2026-98630.html",
             "https://nvd.nist.gov/vuln/detail/CVE-2026-53615",
             "https://ubuntu.com/security/notices/USN-8702-1",
             "https://www.cve.org/CVERecord?id=CVE-2026-53615"
           ],
           "PublishedDate": "2026-10-14T16:17:46.07Z",
           "LastModifiedDate": "2026-10-16T16:00:33.533Z"
-        },
-        {
-          "VulnerabilityID": "CVE-2026-76642",
-          "PkgID": "util-linux-extra@2.38.1-5+deb12u1",
-          "PkgName": "util-linux-extra",
-          "PkgIdentifier": {
-            "PURL": "pkg:deb/debian/util-linux-extra@2.38.1-5%2Bdeb12u1?arch=amd64&distro=debian-12.6",
-            "UID": "d0e20719ac7c3340"
-          },
-          "InstalledVersion": "2.38.1-5+deb12u1",
-          "Status": "affected",
-          "Layer": {
-            "Digest": "sha256:e4fff0779e6ddd22366469f08626c3ab1884b5cbe1719b26da238c95f247b305",
-            "DiffID": "sha256:9853575bc4f955c5892dd64187538a6cd02dba6968eba9201854876a7a257034"
-          },
-          "PrimaryURL": "https://avd.aquasec.com/nvd/cve-2026-76642",
-          "DataSource": {
-            "ID": "debian",
-            "Name": "Debian Security Tracker",
-            "URL": "https://salsa.debian.org/security-tracker-team/security-tracker"
-          },
-          "Fingerprint": "sha256:ead38c5fb7bc061677c49ce44efd9857e8b6307227ebfc05fa9fa3befd350e39",
-          "Title": "util-linux: util-linux: failed external mount helper still runs privileged X-mount post-hooks",
-          "Description": "util-linux versions through 2.41.5 and 2.42.2 fail to check mount helper exit status before running post-mount hooks, allowing unprivileged users to execute privileged operations on pre-existing filesystems. Attackers can exploit X-mount.idmap or X-mount.owner hooks to clone filesystems with inherited suid bits or modify target inode permissions after a helper fails, achieving privilege escalation.",
-          "Severity": "HIGH",
-          "CweIDs": [
-            "CWE-390"
-          ],
-          "VendorSeverity": {
-            "azure": 2,
-            "photon": 3,
-            "redhat": 3
-          },
-          "CVSS": {
-            "redhat": {
-              "V3Vector": "CVSS:3.1/AV:L/AC:L/PR:L/UI:N/S:U/C:H/I:H/A:H",
-              "V3Score": 7.8
-            }
-          },
-          "References": [
-            "https://access.redhat.com/security/cve/CVE-2026-76642",
-            "https://github.com/util-linux/util-linux",
-            "https://github.com/util-linux/util-linux/blob/v2.42.2/libmount/src/context_mount.c#L476",
-            "https://github.com/util-linux/util-linux/blob/v2.42.2/libmount/src/context_mount.c#L892",
-            "https://github.com/util-linux/util-linux/commit/1d14676ea70003e9f5b2a6a76af0cadb1190411a",
-            "https://github.com/util-linux/util-linux/commit/a15c00a9e545aa8b9cf6ec0f888ff6c7b3eaeedc",
-            "https://github.com/util-linux/util-linux/commit/f57cea130839c0af8dc0525274267ae4cfd66bbf",
-            "https://github.com/util-linux/util-linux/security/advisories/GHSA-m25x-3hj9-m26f",
-            "https://nvd.nist.gov/vuln/detail/CVE-2026-76642",
-            "https://www.cve.org/CVERecord?id=CVE-2026-76642",
-            "https://www.vulncheck.com/advisories/util-linux-libmount-privilege-escalation-via-failed-mount-helper"
-          ],
-          "PublishedDate": "2026-09-03T13:06:08.44Z",
-          "LastModifiedDate": "2026-09-24T20:28:01.78Z"
-        },
-        {
-          "VulnerabilityID": "CVE-2026-78408",
-          "PkgID": "util-linux-extra@2.38.1-5+deb12u1",
-          "PkgName": "util-linux-extra",
-          "PkgIdentifier": {
-            "PURL": "pkg:deb/debian/util-linux-extra@2.38.1-5%2Bdeb12u1?arch=amd64&distro=debian-12.6",
-            "UID": "d0e20719ac7c3340"
-          },
-          "InstalledVersion": "2.38.1-5+deb12u1",
-          "Status": "affected",
-          "Layer": {
-            "Digest": "sha256:e4fff0779e6ddd22366469f08626c3ab1884b5cbe1719b26da238c95f247b305",
-            "DiffID": "sha256:9853575bc4f955c5892dd64187538a6cd02dba6968eba9201854876a7a257034"
-          },
-          "PrimaryURL": "https://avd.aquasec.com/nvd/cve-2026-78408",
-          "DataSource": {
-            "ID": "debian",
-            "Name": "Debian Security Tracker",
-            "URL": "https://salsa.debian.org/security-tracker-team/security-tracker"
-          },
-          "Fingerprint": "sha256:d753f217d693d528010b97369a8d7b745ff85b0ea57dc9edf1263e872071ddc0",
-          "Title": "util-linux: util-linux: nsenter --join-cgroup leaks root cgroup migration authority",
-          "Description": "The nsenter --join-cgroup option opens the target cgroup.procs file as root and leaves that file descriptor open across later namespace and credential changes and across execve(). Because the kernel checks later cgroup migrations using the credentials from the original open, a program run in an attacker-controlled target can inherit root's ability to move host processes between cgroups. After a privileged operator uses --join-cgroup against that target, an unprivileged user can migrate and terminate unrelated root processes.",
-          "Severity": "HIGH",
-          "CweIDs": [
-            "CWE-775"
-          ],
-          "VendorSeverity": {
-            "azure": 3,
-            "redhat": 3
-          },
-          "CVSS": {
-            "redhat": {
-              "V3Vector": "CVSS:3.1/AV:L/AC:L/PR:L/UI:R/S:C/C:N/I:H/A:H",
-              "V3Score": 7.9
-            }
-          },
-          "References": [
-            "http://www.openwall.com/lists/oss-security/2026/09/05/2",
-            "https://access.redhat.com/errata/RHSA-2026:63162",
-            "https://access.redhat.com/security/cve/CVE-2026-78408",
-            "https://bugzilla.redhat.com/show_bug.cgi?id=2522497",
-            "https://github.com/util-linux/util-linux/security/advisories/GHSA-55fx-f4gg-cfhj",
-            "https://nvd.nist.gov/vuln/detail/CVE-2026-78408",
-            "https://www.cve.org/CVERecord?id=CVE-2026-78408"
-          ],
-          "PublishedDate": "2026-09-02T16:17:23.687Z",
-          "LastModifiedDate": "2026-10-30T14:17:09.807Z"
         },
         {
           "VulnerabilityID": "CVE-2026-78410",
@@ -5190,7 +5037,12 @@
           ],
           "VendorSeverity": {
             "azure": 3,
-            "redhat": 3
+            "bottlerocket": 3,
+            "oracle-oval": 3,
+            "photon": 3,
+            "redhat": 3,
+            "rocky": 3,
+            "ubuntu": 2
           },
           "CVSS": {
             "redhat": {
@@ -5199,15 +5051,41 @@
             }
           },
           "References": [
+            "http://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-2026-78410",
+            "https://access.redhat.com/errata/RHSA-2026:105061",
             "https://access.redhat.com/errata/RHSA-2026:63162",
+            "https://access.redhat.com/errata/RHSA-2026:93461",
+            "https://access.redhat.com/errata/RHSA-2026:95365",
             "https://access.redhat.com/security/cve/CVE-2026-78410",
+            "https://bugzilla.redhat.com/show_bug.cgi?id=2454956",
+            "https://bugzilla.redhat.com/show_bug.cgi?id=2494101",
+            "https://bugzilla.redhat.com/show_bug.cgi?id=2519646",
+            "https://bugzilla.redhat.com/show_bug.cgi?id=2519647",
+            "https://bugzilla.redhat.com/show_bug.cgi?id=2519648",
+            "https://bugzilla.redhat.com/show_bug.cgi?id=2521999",
+            "https://bugzilla.redhat.com/show_bug.cgi?id=2522497",
             "https://bugzilla.redhat.com/show_bug.cgi?id=2522684",
+            "https://bugzilla.redhat.com/show_bug.cgi?id=2552551",
+            "https://creativecommons.org/licenses/by/4.0/",
+            "https://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-2026-13595",
+            "https://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-2026-27456",
+            "https://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-2026-53612",
+            "https://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-2026-53613",
+            "https://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-2026-53614",
+            "https://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-2026-53615",
+            "https://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-2026-76642",
+            "https://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-2026-78408",
+            "https://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-2026-78410",
+            "https://errata.rockylinux.org/RLSA-2026:93461",
+            "https://github.com/bottlerocket-os/bottlerocket-core-kit/blob/develop/advisories/18.0.0/BRSA-ldtjz3bcx3qo.toml",
             "https://github.com/util-linux/util-linux/security/advisories/GHSA-rh77-686x-2f2m",
+            "https://linux.oracle.com/cve/CVE-2026-78410.html",
+            "https://linux.oracle.com/errata/ELSA-2026-93461.html",
             "https://nvd.nist.gov/vuln/detail/CVE-2026-78410",
             "https://www.cve.org/CVERecord?id=CVE-2026-78410"
           ],
           "PublishedDate": "2026-09-02T16:17:23.983Z",
-          "LastModifiedDate": "2026-10-30T14:17:10Z"
+          "LastModifiedDate": "2026-11-30T18:19:58.773Z"
         },
         {
           "VulnerabilityID": "CVE-2023-45853",
@@ -5278,10 +5156,12 @@
             "https://github.com/madler/zlib/blob/ac8f12c97d1afd9bafa9c710f827d40a407d3266/contrib/README.contrib#L1-L4",
             "https://github.com/madler/zlib/commit/73331a6a0481067628f065ffe87bb1d8f787d10c",
             "https://github.com/madler/zlib/pull/843",
+            "https://github.com/pypa/advisory-database/tree/main/vulns/pyminizip/PYSEC-2026-501.yaml",
             "https://github.com/smihica/pyminizip",
             "https://github.com/smihica/pyminizip/blob/master/zlib-1.2.11/contrib/minizip/zip.c",
             "https://lists.debian.org/debian-lts-announce/2023/11/msg00026.html",
             "https://nvd.nist.gov/vuln/detail/CVE-2023-45853",
+            "https://pypi.org/project/pyminizip",
             "https://pypi.org/project/pyminizip/#history",
             "https://security.gentoo.org/glsa/202401-18",
             "https://security.netapp.com/advisory/ntap-20231130-0009",
@@ -5292,6 +5172,62 @@
           ],
           "PublishedDate": "2023-10-14T02:15:09.323Z",
           "LastModifiedDate": "2026-10-15T00:16:39.75Z"
+        },
+        {
+          "VulnerabilityID": "CVE-2026-85091",
+          "VendorIDs": [
+            "DLA-4951-1"
+          ],
+          "PkgID": "zlib1g@1:1.2.13.dfsg-1",
+          "PkgName": "zlib1g",
+          "PkgIdentifier": {
+            "PURL": "pkg:deb/debian/zlib1g@1.2.13.dfsg-1?arch=amd64&distro=debian-12.6&epoch=1",
+            "UID": "be01e8d36236264c"
+          },
+          "InstalledVersion": "1:1.2.13.dfsg-1",
+          "FixedVersion": "1:1.2.13.dfsg-1+deb12u1",
+          "Status": "fixed",
+          "Layer": {
+            "Digest": "sha256:e4fff0779e6ddd22366469f08626c3ab1884b5cbe1719b26da238c95f247b305",
+            "DiffID": "sha256:9853575bc4f955c5892dd64187538a6cd02dba6968eba9201854876a7a257034"
+          },
+          "PrimaryURL": "https://avd.aquasec.com/nvd/cve-2026-85091",
+          "DataSource": {
+            "ID": "debian",
+            "Name": "Debian Security Tracker",
+            "URL": "https://salsa.debian.org/security-tracker-team/security-tracker"
+          },
+          "Fingerprint": "sha256:84c9d3191b5170ead4169449987422530aaf0bbb0da139b4de5c8582a7be832b",
+          "Title": "zlib: zlib: Heap buffer overflow in gz_vacate() allows arbitrary code execution",
+          "Description": "zlib 1.2.11 through 1.3.2 contains a heap buffer overflow: after an underlying write() fails, gz_write() returns without resetting strm.next_in, leaving it pointed at the caller's buffer. A later gz* write call then derives a position from the stale pointer and writes past a heap allocation; any write() failure reaches it, including EPIPE on a blocking descriptor, and in versions before 1.3.1.2 the failed write must be followed by a gzclearerr() call.",
+          "Severity": "HIGH",
+          "CweIDs": [
+            "CWE-787"
+          ],
+          "VendorSeverity": {
+            "azure": 3,
+            "redhat": 3,
+            "ubuntu": 2
+          },
+          "CVSS": {
+            "redhat": {
+              "V3Vector": "CVSS:3.1/AV:N/AC:H/PR:N/UI:N/S:U/C:H/I:H/A:H",
+              "V3Score": 8.1
+            }
+          },
+          "References": [
+            "https://access.redhat.com/security/cve/CVE-2026-85091",
+            "https://gist.github.com/thesmartshadow/e0b9481792afb7c31e86fee1ff084490",
+            "https://github.com/madler/zlib",
+            "https://github.com/madler/zlib/blob/v1.3.2/gzwrite.c#L393",
+            "https://github.com/madler/zlib/commit/df84af25dc1942490e1d1c899a07619152a46148",
+            "https://nvd.nist.gov/vuln/detail/CVE-2026-85091",
+            "https://ubuntu.com/security/notices/USN-8954-1",
+            "https://www.cve.org/CVERecord?id=CVE-2026-85091",
+            "https://www.vulncheck.com/advisories/zlib-1.3.1.2-through-1.3.2-heap-buffer-overflow-via-gz-vacate"
+          ],
+          "PublishedDate": "2026-09-03T13:06:20.573Z",
+          "LastModifiedDate": "2026-11-13T15:17:56.49Z"
         },
         {
           "VulnerabilityID": "CVE-2026-111497",
@@ -5345,7 +5281,9 @@
               "V40Score": 9.2
             },
             "ghsa": {
+              "V3Vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:H",
               "V40Vector": "CVSS:4.0/AV:N/AC:L/AT:P/PR:N/UI:N/VC:H/VI:H/VA:H/SC:N/SI:N/SA:N",
+              "V3Score": 9.8,
               "V40Score": 9.2
             },
             "nvd": {
@@ -5363,26 +5301,38 @@
             "http://www.openwall.com/lists/oss-security/2026/10/26/12",
             "http://www.openwall.com/lists/oss-security/2026/10/26/13",
             "http://www.openwall.com/lists/oss-security/2026/10/26/16",
-            "https://access.redhat.com/errata/RHSA-2026:90449",
-            "https://access.redhat.com/errata/RHSA-2026:92492",
+            "http://www.openwall.com/lists/oss-security/2026/11/03/2",
+            "https://access.redhat.com/errata/RHSA-2026:90495",
+            "https://access.redhat.com/errata/RHSA-2026:98522",
             "https://access.redhat.com/security/cve/CVE-2026-111497",
             "https://advisory.echohq.com/cve/CVE-2026-111497",
             "https://broccoli2shell.com",
+            "https://bugzilla.redhat.com/2542700",
+            "https://bugzilla.redhat.com/2542707",
+            "https://bugzilla.redhat.com/2553656",
+            "https://bugzilla.redhat.com/2553677",
+            "https://bugzilla.redhat.com/2553678",
+            "https://bugzilla.redhat.com/2553679",
             "https://bugzilla.redhat.com/2558973",
-            "https://bugzilla.redhat.com/2562054",
+            "https://bugzilla.redhat.com/2559870",
+            "https://bugzilla.redhat.com/2559873",
+            "https://bugzilla.redhat.com/2559875",
             "https://bugzilla.redhat.com/show_bug.cgi?id=2558973",
             "https://cert-portal.siemens.com/productcert/html/ssa-045512.html",
+            "https://cert-portal.siemens.com/productcert/html/ssa-242944.html",
             "https://cert-portal.siemens.com/productcert/html/ssa-443410.html",
+            "https://cert-portal.siemens.com/productcert/html/ssa-678870.html",
             "https://cert-portal.siemens.com/productcert/html/ssa-898633.html",
             "https://creativecommons.org/licenses/by/4.0/",
             "https://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-2026-111497",
             "https://devblogs.microsoft.com/dotnet/dotnet-october-2026-oob-security-updates",
             "https://ellio.tech/en/blog/node2shell-cve-2026-111497-rce-on-stock-nodejs-builds",
             "https://ellio.tech/en/blog/node2shell-cve-2026-111497-rce-on-stock-nodejs-builds/",
-            "https://errata.almalinux.org/9/ALSA-2026-92492.html",
-            "https://errata.rockylinux.org/RLSA-2026:90449",
+            "https://errata.almalinux.org/9/ALSA-2026-98522.html",
+            "https://errata.rockylinux.org/RLSA-2026:90495",
             "https://github.com/advisories/GHSA-9v8h-qqgm-4m35",
             "https://github.com/andybalholm/brotli/releases/tag/v1.2.7",
+            "https://github.com/andybalholm/brotli/security/advisories/GHSA-c9gr-gmg4-2vqv",
             "https://github.com/dotnet/announcements/issues/494",
             "https://github.com/google/brotli",
             "https://github.com/google/brotli/commit/0ed4268a4401abcb4472096340477cf4af7d1a2b",
@@ -5395,7 +5345,7 @@
             "https://github.com/pypa/advisory-database/tree/main/vulns/brotli/PYSEC-2026-4322.yaml",
             "https://github.com/pypa/advisory-database/tree/main/vulns/brotlicffi/PYSEC-2026-4323.yaml",
             "https://linux.oracle.com/cve/CVE-2026-111497.html",
-            "https://linux.oracle.com/errata/ELSA-2026-92492.html",
+            "https://linux.oracle.com/errata/ELSA-2026-98522.html",
             "https://lists.debian.org/debian-lts-announce/2026/10/msg00049.html",
             "https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-114148",
             "https://nodejs.org/en/blog/vulnerability/october-2026-security-releases",
@@ -5403,6 +5353,7 @@
             "https://nvd.nist.gov/vuln/detail/CVE-2026-111497",
             "https://opensourcemalware.com/blog/node2shell-affects-python",
             "https://patchtheplanet.org/brotli",
+            "https://pkg.go.dev/vuln/GO-2026-6888",
             "https://pypi.org/project/Brotli",
             "https://pypi.org/project/brotlicffi",
             "https://ubuntu.com/security/notices/USN-8956-1",
@@ -5414,7 +5365,7 @@
             "https://www.cve.org/CVERecord?id=CVE-2026-111497"
           ],
           "PublishedDate": "2026-10-22T14:17:37.19Z",
-          "LastModifiedDate": "2026-10-30T20:30:11.67Z"
+          "LastModifiedDate": "2026-11-27T14:16:59.643Z"
         },
         {
           "VulnerabilityID": "GHSA-6q48-6c7w-9gw2",
@@ -5500,6 +5451,7 @@
             "ghsa": 3,
             "nvd": 3,
             "oracle-oval": 3,
+            "photon": 3,
             "redhat": 3,
             "rocky": 3,
             "ubuntu": 2
@@ -5519,7 +5471,6 @@
             }
           },
           "References": [
-            "https://access.redhat.com/errata/RHSA-2026:84578",
             "https://access.redhat.com/errata/RHSA-2026:90494",
             "https://access.redhat.com/security/cve/CVE-2026-97687",
             "https://advisory.echohq.com/cve/CVE-2026-97687",
@@ -5531,7 +5482,7 @@
             "https://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-2026-97687",
             "https://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-2026-97689",
             "https://errata.almalinux.org/9/ALSA-2026-90494.html",
-            "https://errata.rockylinux.org/RLSA-2026:84578",
+            "https://errata.rockylinux.org/RLSA-2026:90494",
             "https://github.com/urllib3/urllib3",
             "https://github.com/urllib3/urllib3/commit/07408cec79d1856d81bb42c74a904a24fdb9e465",
             "https://github.com/urllib3/urllib3/commit/b6447295fff7b38fdffc67e0df9712d60cef3cc3",
@@ -5586,6 +5537,7 @@
             "ghsa": 3,
             "nvd": 3,
             "oracle-oval": 3,
+            "photon": 3,
             "redhat": 3,
             "rocky": 3,
             "ubuntu": 2
@@ -5605,7 +5557,6 @@
             }
           },
           "References": [
-            "https://access.redhat.com/errata/RHSA-2026:84578",
             "https://access.redhat.com/errata/RHSA-2026:90494",
             "https://access.redhat.com/security/cve/CVE-2026-97689",
             "https://advisory.echohq.com/cve/CVE-2026-97689",
@@ -5617,7 +5568,7 @@
             "https://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-2026-97687",
             "https://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-2026-97689",
             "https://errata.almalinux.org/9/ALSA-2026-90494.html",
-            "https://errata.rockylinux.org/RLSA-2026:84578",
+            "https://errata.rockylinux.org/RLSA-2026:90494",
             "https://github.com/urllib3/urllib3",
             "https://github.com/urllib3/urllib3/commit/cd770b059b543be29298ea5c52afb0b1b090f5ed",
             "https://github.com/urllib3/urllib3/releases/tag/2.8.0",
@@ -5632,11 +5583,11 @@
           "LastModifiedDate": "2026-10-13T20:20:06.95Z"
         }
       ],
-      "vulnerability_count": 80
+      "vulnerability_count": 68
     }
   },
   "summary": {
     "total_versions_scanned": 1,
-    "total_vulnerabilities": 80
+    "total_vulnerabilities": 68
   }
 }
