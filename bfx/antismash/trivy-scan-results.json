@@ -1,7 +1,7 @@
 {
   "tool": "antismash",
-  "scan_timestamp": "2026-12-01T19:11:31Z",
-  "workflow_run_id": "46720941779",
+  "scan_timestamp": "2027-01-01T09:44:39Z",
+  "workflow_run_id": "53119768448",
   "versions": {
     "8.0.4": {
       "image": "ghcr.io/bundlecore/products/bfx/antismash:8.0.4",
@@ -69,6 +69,71 @@
           "LastModifiedDate": "2026-06-17T10:22:20.2Z"
         },
         {
+          "VulnerabilityID": "CVE-2026-120506",
+          "VendorIDs": [
+            "GHSA-x24x-6cph-g679"
+          ],
+          "PkgName": "orjson",
+          "PkgPath": "usr/local/lib/python3.11/site-packages/orjson-3.10.16.dist-info/METADATA",
+          "PkgIdentifier": {
+            "PURL": "pkg:pypi/orjson@3.10.16",
+            "UID": "8c0e0cf488fdcc23"
+          },
+          "InstalledVersion": "3.10.16",
+          "Status": "affected",
+          "Layer": {
+            "Digest": "sha256:06dd2421deae1c7a6922ffa60114f0a03e76ea68f7e1cbf73ead71d25508d1ac",
+            "DiffID": "sha256:145daa8439cb6f3b9d6897b3bffd6a21a51ed9f90f8d0f23fcaf1f141bb39355"
+          },
+          "SeveritySource": "ghsa",
+          "PrimaryURL": "https://avd.aquasec.com/nvd/cve-2026-120506",
+          "DataSource": {
+            "ID": "ghsa",
+            "Name": "GitHub Security Advisory pip",
+            "URL": "https://github.com/advisories?query=type%3Areviewed+ecosystem%3Apip"
+          },
+          "Fingerprint": "sha256:5d76ae41e311339839367889b370fcfbb5b091017052b4d78b0c5d32bec4a91c",
+          "Title": "orjson: orjson: Arbitrary code execution via heap buffer overflow during JSON serialization",
+          "Description": "Out-of-bounds write in the compact serializer of orjson. In affected releases through 3.11.9 the flaw is in Formatter::end_array; in versions 3.12.0 and 3.13.0 it is in CompactFormatter::array_close. Affected versions include orjson 3.10.6 through 3.13.0 on all platforms, together with certain 3.8.x wheels published on PyPI: 3.8.4 through 3.8.9 on macOS and glibc-based Linux (manylinux), 3.8.4 through 3.8.6 on musl-based Linux (musllinux), and 3.8.4 and 3.8.6 on Windows. In versions 3.10.6 through 3.13.0 the buffer-capacity checks performed before writing each closing ] are implemented as debug_assert! calls, which are compiled out in release builds and provide no protection; the affected 3.8.x wheels omit the capacity check entirely. When nested JSON arrays are serialized, they can consume the pre-reserved buffer space, causing closing brackets to be written beyond the allocated buffer boundary and producing a heap buffer overflow.",
+          "Severity": "CRITICAL",
+          "CweIDs": [
+            "CWE-122",
+            "CWE-787"
+          ],
+          "VendorSeverity": {
+            "ghsa": 4,
+            "redhat": 3
+          },
+          "CVSS": {
+            "ghsa": {
+              "V3Vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:H",
+              "V3Score": 9.8
+            },
+            "redhat": {
+              "V3Vector": "CVSS:3.1/AV:N/AC:H/PR:N/UI:N/S:U/C:H/I:H/A:H",
+              "V3Score": 8.1
+            }
+          },
+          "References": [
+            "https://access.redhat.com/security/cve/CVE-2026-120506",
+            "https://advisory.echohq.com/cve/CVE-2026-120506",
+            "https://blog.trailofbits.com/2026/12/10/unpatched-critical-vulnerabilities-in-orjson",
+            "https://blog.trailofbits.com/2026/12/10/unpatched-critical-vulnerabilities-in-orjson/",
+            "https://codeberg.org/ijl/orjson",
+            "https://github.com/advisories/GHSA-x24x-6cph-g679",
+            "https://github.com/ijl/orjson",
+            "https://github.com/ijl/orjson/blob/bd00937c5c46ab20eb5d7fe1cfc034b906c4578f/src/serialize/writer/byteswriter.rs#L300-L303",
+            "https://github.com/pypa/advisory-database/tree/main/vulns/orjson/PYSEC-2026-4406.yaml",
+            "https://kb.cert.org/vuls/id/691395",
+            "https://nvd.nist.gov/vuln/detail/CVE-2026-120506",
+            "https://osv.dev/vulnerability/CVE-2026-120506",
+            "https://pypi.org/project/orjson/",
+            "https://www.cve.org/CVERecord?id=CVE-2026-120506"
+          ],
+          "PublishedDate": "2026-12-08T18:18:51.94Z",
+          "LastModifiedDate": "2026-12-18T22:14:28.933Z"
+        },
+        {
           "VulnerabilityID": "CVE-2025-67221",
           "VendorIDs": [
             "GHSA-hx9q-6w63-j58v"
@@ -128,6 +193,70 @@
           ],
           "PublishedDate": "2026-01-22T17:16:01.433Z",
           "LastModifiedDate": "2026-06-17T09:57:31.26Z"
+        },
+        {
+          "VulnerabilityID": "CVE-2026-111182",
+          "VendorIDs": [
+            "GHSA-8w9h-qcf8-jg86"
+          ],
+          "PkgName": "orjson",
+          "PkgPath": "usr/local/lib/python3.11/site-packages/orjson-3.10.16.dist-info/METADATA",
+          "PkgIdentifier": {
+            "PURL": "pkg:pypi/orjson@3.10.16",
+            "UID": "8c0e0cf488fdcc23"
+          },
+          "InstalledVersion": "3.10.16",
+          "Status": "affected",
+          "Layer": {
+            "Digest": "sha256:06dd2421deae1c7a6922ffa60114f0a03e76ea68f7e1cbf73ead71d25508d1ac",
+            "DiffID": "sha256:145daa8439cb6f3b9d6897b3bffd6a21a51ed9f90f8d0f23fcaf1f141bb39355"
+          },
+          "SeveritySource": "ghsa",
+          "PrimaryURL": "https://avd.aquasec.com/nvd/cve-2026-111182",
+          "DataSource": {
+            "ID": "ghsa",
+            "Name": "GitHub Security Advisory pip",
+            "URL": "https://github.com/advisories?query=type%3Areviewed+ecosystem%3Apip"
+          },
+          "Fingerprint": "sha256:89efb583b7ee2acfd231c8ec956dce52671ae99b34a25617f9bc2b687502ea0d",
+          "Title": "orjson: orjson: Access control bypass via JSON key cache poisoning",
+          "Description": "Affects orjson 2.0.10 through 3.13.0. orjson.loads() caches JSON object keys by their 64-bit hashes. Releases beginning with 3.10.6 use XXH3, while earlier releases use WyHash or AHash; none of these hash functions are cryptographically secure. In all affected versions, the decoder reuses a cached key on a hash match without comparing the key strings. An attacker can supply a colliding key and thus poison the cache, causing the decoder to assign a value to the wrong field within the same document or in a later request handled by the same process. This can overwrite or hide a field used for authorization, potentially bypassing access controls even when the application first verifies a signature over the byte-level contents as in a JWT.\n\nUnfixed in upstream orjson as of 3.13.0. We are not aware of evidence of exploitation in the wild.",
+          "Severity": "HIGH",
+          "CweIDs": [
+            "CWE-328",
+            "CWE-1025"
+          ],
+          "VendorSeverity": {
+            "ghsa": 3,
+            "redhat": 3
+          },
+          "CVSS": {
+            "ghsa": {
+              "V3Vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:L/I:H/A:N",
+              "V3Score": 8.2
+            },
+            "redhat": {
+              "V3Vector": "CVSS:3.1/AV:N/AC:H/PR:N/UI:N/S:U/C:H/I:H/A:N",
+              "V3Score": 7.4
+            }
+          },
+          "References": [
+            "http://blog.trailofbits.com/2026/12/10/unpatched-critical-vulnerabilities-in-orjson",
+            "http://blog.trailofbits.com/2026/12/10/unpatched-critical-vulnerabilities-in-orjson/",
+            "https://access.redhat.com/security/cve/CVE-2026-111182",
+            "https://advisory.echohq.com/cve/CVE-2026-111182",
+            "https://blog.trailofbits.com/2026/12/10/unpatched-critical-vulnerabilities-in-orjson",
+            "https://blog.trailofbits.com/2026/12/10/unpatched-critical-vulnerabilities-in-orjson/",
+            "https://github.com/ijl/orjson",
+            "https://github.com/ijl/orjson/blob/8cc10c8689e862ad7c17bd22c3879127094c7cdd/src/decode.rs#L195-L216",
+            "https://github.com/ijl/orjson/blob/bd00937c5c46ab20eb5d7fe1cfc034b906c4578f/src/deserialize/pyobject.rs#L6-L36",
+            "https://github.com/pypa/advisory-database/tree/main/vulns/orjson/PYSEC-2026-4403.yaml",
+            "https://nvd.nist.gov/vuln/detail/CVE-2026-111182",
+            "https://osv.dev/vulnerability/CVE-2026-111182",
+            "https://www.cve.org/CVERecord?id=CVE-2026-111182"
+          ],
+          "PublishedDate": "2026-12-10T13:17:41.833Z",
+          "LastModifiedDate": "2026-12-18T17:58:01.08Z"
         },
         {
           "VulnerabilityID": "CVE-2026-112393",
@@ -344,6 +473,7 @@
             "CWE-122"
           ],
           "VendorSeverity": {
+            "amazon": 3,
             "bitnami": 4,
             "ghsa": 4,
             "nvd": 4,
@@ -422,7 +552,7 @@
             "ghsa": 4,
             "nvd": 4,
             "oracle-oval": 4,
-            "redhat": 4,
+            "redhat": 3,
             "rocky": 4,
             "ubuntu": 2
           },
@@ -438,6 +568,10 @@
             "nvd": {
               "V3Vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:H",
               "V3Score": 9.8
+            },
+            "redhat": {
+              "V3Vector": "CVSS:3.1/AV:N/AC:H/PR:N/UI:N/S:U/C:H/I:H/A:H",
+              "V3Score": 8.1
             }
           },
           "References": [
@@ -504,6 +638,7 @@
             "CWE-787"
           ],
           "VendorSeverity": {
+            "amazon": 3,
             "bitnami": 4,
             "ghsa": 4,
             "redhat": 4,
@@ -754,6 +889,7 @@
           ],
           "VendorSeverity": {
             "alma": 3,
+            "amazon": 3,
             "bitnami": 3,
             "ghsa": 3,
             "nvd": 3,
@@ -937,6 +1073,7 @@
             "CWE-770"
           ],
           "VendorSeverity": {
+            "amazon": 3,
             "bitnami": 3,
             "ghsa": 3,
             "nvd": 3,
@@ -1009,6 +1146,7 @@
           ],
           "VendorSeverity": {
             "alma": 3,
+            "amazon": 3,
             "bitnami": 3,
             "ghsa": 3,
             "nvd": 3,
@@ -1120,6 +1258,7 @@
             "CWE-126"
           ],
           "VendorSeverity": {
+            "amazon": 3,
             "bitnami": 3,
             "ghsa": 3,
             "nvd": 3,
@@ -1192,6 +1331,7 @@
           ],
           "VendorSeverity": {
             "alma": 3,
+            "amazon": 3,
             "bitnami": 3,
             "ghsa": 3,
             "nvd": 3,
@@ -1303,6 +1443,7 @@
           ],
           "VendorSeverity": {
             "alma": 3,
+            "amazon": 3,
             "bitnami": 3,
             "ghsa": 3,
             "nvd": 3,
@@ -1414,6 +1555,7 @@
             "CWE-763"
           ],
           "VendorSeverity": {
+            "amazon": 3,
             "bitnami": 3,
             "ghsa": 3,
             "nvd": 3,
@@ -1599,6 +1741,7 @@
           ],
           "VendorSeverity": {
             "alma": 3,
+            "amazon": 3,
             "bitnami": 3,
             "ghsa": 3,
             "nvd": 3,
@@ -1856,7 +1999,8 @@
             "bitnami": 4,
             "ghsa": 3,
             "nvd": 4,
-            "redhat": 3
+            "redhat": 3,
+            "ubuntu": 2
           },
           "CVSS": {
             "bitnami": {
@@ -1927,7 +2071,8 @@
           ],
           "VendorSeverity": {
             "bitnami": 3,
-            "ghsa": 3
+            "ghsa": 3,
+            "ubuntu": 2
           },
           "CVSS": {
             "bitnami": {
@@ -1940,12 +2085,15 @@
             }
           },
           "References": [
+            "https://advisory.echohq.com/cve/CVE-2026-128067",
+            "https://github.com/advisories/GHSA-xcvg-w56q-r89m",
             "https://github.com/python-pillow/Pillow",
             "https://github.com/python-pillow/Pillow/commit/53318b50e8e9e85a57d033d4d879e1398d97aeb1",
             "https://github.com/python-pillow/Pillow/commit/ec5f1cbcf67275641abaad5c065ffb64a0a804a9",
             "https://github.com/python-pillow/Pillow/releases/tag/13.0.0",
             "https://github.com/python-pillow/Pillow/security/advisories/GHSA-xcvg-w56q-r89m",
-            "https://nvd.nist.gov/vuln/detail/CVE-2026-128067"
+            "https://nvd.nist.gov/vuln/detail/CVE-2026-128067",
+            "https://www.cve.org/CVERecord?id=CVE-2026-128067"
           ],
           "PublishedDate": "2026-11-13T00:20:14.71Z",
           "LastModifiedDate": "2026-11-13T17:17:27.567Z"
@@ -2031,7 +2179,9 @@
             "https://access.redhat.com/errata/RHSA-2026:6567",
             "https://access.redhat.com/errata/RHSA-2026:6568",
             "https://access.redhat.com/security/cve/CVE-2026-25990",
+            "https://advisory.echohq.com/cve/CVE-2026-25990",
             "https://bugzilla.redhat.com/show_bug.cgi?id=2439170",
+            "https://github.com/advisories/GHSA-cfh3-3jmp-rvhc",
             "https://github.com/python-pillow/Pillow",
             "https://github.com/python-pillow/Pillow/commit/54ba4db542ad3c7b918812a4e2d69c27735a3199",
             "https://github.com/python-pillow/Pillow/commit/9000313cc5d4a31bdcdd6d7f0781101abab553aa",
@@ -3083,6 +3233,7 @@
             "CWE-409"
           ],
           "VendorSeverity": {
+            "amazon": 3,
             "bitnami": 3,
             "ghsa": 3,
             "nvd": 2,
@@ -3270,6 +3421,7 @@
             "CWE-835"
           ],
           "VendorSeverity": {
+            "amazon": 3,
             "bitnami": 3,
             "ghsa": 3,
             "nvd": 2,
@@ -3343,6 +3495,7 @@
             "CWE-407"
           ],
           "VendorSeverity": {
+            "amazon": 3,
             "bitnami": 3,
             "ghsa": 3,
             "nvd": 2,
@@ -3687,7 +3840,7 @@
             "https://bugzilla.redhat.com/show_bug.cgi?id=2431959",
             "https://creativecommons.org/licenses/by/4.0/",
             "https://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-2026-24049",
-            "https://errata.almalinux.org/9/ALSA-2026-1939.html",
+            "https://errata.almalinux.org/8/ALSA-2026-2090.html",
             "https://errata.rockylinux.org/RLSA-2026:1939",
             "https://github.com/pypa/wheel",
             "https://github.com/pypa/wheel/commit/7a7d2de96b22a9adf9208afcc9547e1001569fef",
@@ -3814,7 +3967,7 @@
             "https://bugzilla.redhat.com/show_bug.cgi?id=2431959",
             "https://creativecommons.org/licenses/by/4.0/",
             "https://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-2026-24049",
-            "https://errata.almalinux.org/9/ALSA-2026-1939.html",
+            "https://errata.almalinux.org/8/ALSA-2026-2090.html",
             "https://errata.rockylinux.org/RLSA-2026:1939",
             "https://github.com/pypa/wheel",
             "https://github.com/pypa/wheel/commit/7a7d2de96b22a9adf9208afcc9547e1001569fef",
@@ -3832,11 +3985,11 @@
           "LastModifiedDate": "2026-09-10T13:17:45.017Z"
         }
       ],
-      "vulnerability_count": 45
+      "vulnerability_count": 47
     }
   },
   "summary": {
     "total_versions_scanned": 1,
-    "total_vulnerabilities": 45
+    "total_vulnerabilities": 47
   }
 }
