@@ -1,13 +1,16 @@
 {
   "tool": "cite-seq-count",
-  "scan_timestamp": "2026-12-01T19:41:44Z",
-  "workflow_run_id": "46720941779",
+  "scan_timestamp": "2027-01-01T10:13:06Z",
+  "workflow_run_id": "53119768448",
   "versions": {
     "1.4.5": {
       "image": "ghcr.io/bundlecore/products/bfx/cite-seq-count:1.4.5",
       "vulnerabilities": [
         {
-          "VulnerabilityID": "GHSA-6q48-6c7w-9gw2",
+          "VulnerabilityID": "CVE-2026-144304",
+          "VendorIDs": [
+            "GHSA-6q48-6c7w-9gw2"
+          ],
           "PkgName": "certifi",
           "PkgPath": "usr/local/lib/python3.11/site-packages/certifi-2024.7.4.dist-info/METADATA",
           "PkgIdentifier": {
@@ -22,35 +25,67 @@
             "DiffID": "sha256:70acf9f39160d6cb7a8ab9a3021425dffd0b497aea7e1361b6ae7dc8ab4cbad6"
           },
           "SeveritySource": "ghsa",
-          "PrimaryURL": "https://github.com/advisories/GHSA-6q48-6c7w-9gw2",
+          "PrimaryURL": "https://avd.aquasec.com/nvd/cve-2026-144304",
           "DataSource": {
             "ID": "ghsa",
             "Name": "GitHub Security Advisory pip",
             "URL": "https://github.com/advisories?query=type%3Areviewed+ecosystem%3Apip"
           },
-          "Fingerprint": "sha256:f6f80e345fca311960737d2334c436bf48fca8b1a8b914c11011245df210fccf",
-          "Title": "certifi bundles emSign root CAs with compromised intermediate CA keys",
-          "Description": "Certifi versions before 2026.10.18 include the `emSign ECC Root CA - G3` root certificate in their bundled CA store. Eight eMudhra intermediate CA certificates that chain to this root have compromised private keys and the CA has revoked them. \n\nAn attacker with one of the compromised keys can issue valid-looking certificates for any hostname. If the attacker is also on-path, they can intercept or modify TLS traffic from clients that trust the certifi bundle. Examples include `requests`, `urllib3` and `pip`, and the Python.org macOS installer.\n\nCertifi 2026.10.18 removed all emSign roots from the bundle. Certifi 2026.10.19 restored the emSign roots that are not affected. Upgrade to 2026.10.19 or later, and rebuild container images that vendor certifi.",
+          "Fingerprint": "sha256:6ae74a7c53e686afc3e003c3284affa41afc53b98ed4b687002b78cbbf253552",
+          "Title": "python-certifi: Certifi: Distrust eMudhra intermediate CA certificates due to security concerns",
+          "Description": "Certifi is a curated collection of Root Certificates for validating the trustworthiness of SSL certificates while verifying the identity of TLS hosts. From 2019.03.09 until 2026.10.18, the certifi root certificate store included emSign root certificates with intermediates revoked after key compromise. An attacker able to intercept network traffic and present a certificate chaining through the compromised hierarchy could impersonate a trusted TLS host, exposing or altering protected communications. This issue is fixed in version 2026.10.18.",
           "Severity": "CRITICAL",
+          "CweIDs": [
+            "CWE-295"
+          ],
           "VendorSeverity": {
-            "ghsa": 4
+            "alma": 4,
+            "ghsa": 4,
+            "redhat": 4,
+            "rocky": 3
           },
           "CVSS": {
             "ghsa": {
               "V40Vector": "CVSS:4.0/AV:N/AC:H/AT:P/PR:N/UI:N/VC:H/VI:H/VA:N/SC:N/SI:N/SA:N",
               "V40Score": 9.1
+            },
+            "redhat": {
+              "V3Vector": "CVSS:3.1/AV:N/AC:H/PR:N/UI:R/S:U/C:H/I:H/A:N",
+              "V3Score": 6.8
             }
           },
           "References": [
-            "https://advisory.echohq.com/cve/GHSA-6q48-6c7w-9gw2",
+            "https://access.redhat.com/errata/RHSA-2026:104711",
+            "https://access.redhat.com/errata/RHSA-2026:104712",
+            "https://access.redhat.com/security/cve/CVE-2026-144304",
+            "https://advisory.echohq.com/cve/CVE-2026-144304",
+            "https://bugzilla.redhat.com/2558237",
+            "https://bugzilla.redhat.com/2563296",
+            "https://bugzilla.redhat.com/2563310",
+            "https://bugzilla.redhat.com/show_bug.cgi?id=2558237",
+            "https://bugzilla.redhat.com/show_bug.cgi?id=2563201",
+            "https://bugzilla.redhat.com/show_bug.cgi?id=2563296",
+            "https://bugzilla.redhat.com/show_bug.cgi?id=2563310",
+            "https://creativecommons.org/licenses/by/4.0/",
+            "https://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-2026-118669",
+            "https://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-2026-144304",
             "https://discuss.python.org/t/information-for-python-users-regarding-emudhra-emsign-ca-certificate-security-incident/109576",
             "https://emudhra.we-have-a-problem.com",
+            "https://emudhra.we-have-a-problem.com/",
+            "https://errata.almalinux.org/10/ALSA-2026-104712.html",
+            "https://errata.rockylinux.org/RLSA-2026:104711",
             "https://github.com/advisories/GHSA-6q48-6c7w-9gw2",
             "https://github.com/certifi/python-certifi",
-            "https://github.com/certifi/python-certifi/security/advisories/GHSA-6q48-6c7w-9gw2"
+            "https://github.com/certifi/python-certifi/commit/5cb238caeeb6c30ec1a7309ad3e16a5aa7b10ce8",
+            "https://github.com/certifi/python-certifi/issues/440",
+            "https://github.com/certifi/python-certifi/pull/437",
+            "https://github.com/certifi/python-certifi/releases/tag/2026.10.18",
+            "https://github.com/certifi/python-certifi/security/advisories/GHSA-6q48-6c7w-9gw2",
+            "https://nvd.nist.gov/vuln/detail/CVE-2026-144304",
+            "https://www.cve.org/CVERecord?id=CVE-2026-144304"
           ],
-          "PublishedDate": "2026-10-20T19:35:05Z",
-          "LastModifiedDate": "2026-10-26T16:02:12Z"
+          "PublishedDate": "2026-12-03T18:17:27.08Z",
+          "LastModifiedDate": "2026-12-18T21:55:18.98Z"
         },
         {
           "VulnerabilityID": "CVE-2026-23949",
@@ -329,6 +364,7 @@
             "CWE-122"
           ],
           "VendorSeverity": {
+            "amazon": 3,
             "bitnami": 4,
             "ghsa": 4,
             "nvd": 4,
@@ -407,7 +443,7 @@
             "ghsa": 4,
             "nvd": 4,
             "oracle-oval": 4,
-            "redhat": 4,
+            "redhat": 3,
             "rocky": 4,
             "ubuntu": 2
           },
@@ -423,6 +459,10 @@
             "nvd": {
               "V3Vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:H",
               "V3Score": 9.8
+            },
+            "redhat": {
+              "V3Vector": "CVSS:3.1/AV:N/AC:H/PR:N/UI:N/S:U/C:H/I:H/A:H",
+              "V3Score": 8.1
             }
           },
           "References": [
@@ -674,6 +714,7 @@
           ],
           "VendorSeverity": {
             "alma": 3,
+            "amazon": 3,
             "bitnami": 3,
             "ghsa": 3,
             "nvd": 3,
@@ -857,6 +898,7 @@
             "CWE-770"
           ],
           "VendorSeverity": {
+            "amazon": 3,
             "bitnami": 3,
             "ghsa": 3,
             "nvd": 3,
@@ -929,6 +971,7 @@
           ],
           "VendorSeverity": {
             "alma": 3,
+            "amazon": 3,
             "bitnami": 3,
             "ghsa": 3,
             "nvd": 3,
@@ -1040,6 +1083,7 @@
             "CWE-126"
           ],
           "VendorSeverity": {
+            "amazon": 3,
             "bitnami": 3,
             "ghsa": 3,
             "nvd": 3,
@@ -1112,6 +1156,7 @@
           ],
           "VendorSeverity": {
             "alma": 3,
+            "amazon": 3,
             "bitnami": 3,
             "ghsa": 3,
             "nvd": 3,
@@ -1223,6 +1268,7 @@
           ],
           "VendorSeverity": {
             "alma": 3,
+            "amazon": 3,
             "bitnami": 3,
             "ghsa": 3,
             "nvd": 3,
@@ -1334,6 +1380,7 @@
             "CWE-763"
           ],
           "VendorSeverity": {
+            "amazon": 3,
             "bitnami": 3,
             "ghsa": 3,
             "nvd": 3,
@@ -1519,6 +1566,7 @@
           ],
           "VendorSeverity": {
             "alma": 3,
+            "amazon": 3,
             "bitnami": 3,
             "ghsa": 3,
             "nvd": 3,
@@ -1776,7 +1824,8 @@
             "bitnami": 4,
             "ghsa": 3,
             "nvd": 4,
-            "redhat": 3
+            "redhat": 3,
+            "ubuntu": 2
           },
           "CVSS": {
             "bitnami": {
@@ -1847,7 +1896,8 @@
           ],
           "VendorSeverity": {
             "bitnami": 3,
-            "ghsa": 3
+            "ghsa": 3,
+            "ubuntu": 2
           },
           "CVSS": {
             "bitnami": {
@@ -1860,12 +1910,15 @@
             }
           },
           "References": [
+            "https://advisory.echohq.com/cve/CVE-2026-128067",
+            "https://github.com/advisories/GHSA-xcvg-w56q-r89m",
             "https://github.com/python-pillow/Pillow",
             "https://github.com/python-pillow/Pillow/commit/53318b50e8e9e85a57d033d4d879e1398d97aeb1",
             "https://github.com/python-pillow/Pillow/commit/ec5f1cbcf67275641abaad5c065ffb64a0a804a9",
             "https://github.com/python-pillow/Pillow/releases/tag/13.0.0",
             "https://github.com/python-pillow/Pillow/security/advisories/GHSA-xcvg-w56q-r89m",
-            "https://nvd.nist.gov/vuln/detail/CVE-2026-128067"
+            "https://nvd.nist.gov/vuln/detail/CVE-2026-128067",
+            "https://www.cve.org/CVERecord?id=CVE-2026-128067"
           ],
           "PublishedDate": "2026-11-13T00:20:14.71Z",
           "LastModifiedDate": "2026-11-13T17:17:27.567Z"
@@ -1951,7 +2004,9 @@
             "https://access.redhat.com/errata/RHSA-2026:6567",
             "https://access.redhat.com/errata/RHSA-2026:6568",
             "https://access.redhat.com/security/cve/CVE-2026-25990",
+            "https://advisory.echohq.com/cve/CVE-2026-25990",
             "https://bugzilla.redhat.com/show_bug.cgi?id=2439170",
+            "https://github.com/advisories/GHSA-cfh3-3jmp-rvhc",
             "https://github.com/python-pillow/Pillow",
             "https://github.com/python-pillow/Pillow/commit/54ba4db542ad3c7b918812a4e2d69c27735a3199",
             "https://github.com/python-pillow/Pillow/commit/9000313cc5d4a31bdcdd6d7f0781101abab553aa",
@@ -3003,6 +3058,7 @@
             "CWE-409"
           ],
           "VendorSeverity": {
+            "amazon": 3,
             "bitnami": 3,
             "ghsa": 3,
             "nvd": 2,
@@ -3190,6 +3246,7 @@
             "CWE-835"
           ],
           "VendorSeverity": {
+            "amazon": 3,
             "bitnami": 3,
             "ghsa": 3,
             "nvd": 2,
@@ -3440,14 +3497,15 @@
           },
           "References": [
             "https://access.redhat.com/errata/RHSA-2025:10407",
-            "https://access.redhat.com/errata/RHSA-2025:13578",
+            "https://access.redhat.com/errata/RHSA-2025:14900",
             "https://access.redhat.com/security/cve/CVE-2025-47273",
             "https://advisory.echohq.com/cve/CVE-2025-47273",
             "https://bugzilla.redhat.com/2366982",
+            "https://bugzilla.redhat.com/2384043",
             "https://bugzilla.redhat.com/show_bug.cgi?id=2366982",
             "https://creativecommons.org/licenses/by/4.0/",
             "https://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-2025-47273",
-            "https://errata.almalinux.org/9/ALSA-2025-13578.html",
+            "https://errata.almalinux.org/8/ALSA-2025-14900.html",
             "https://errata.rockylinux.org/RLSA-2025:10407",
             "https://github.com/pypa/advisory-database/tree/main/vulns/setuptools/PYSEC-2025-49.yaml",
             "https://github.com/pypa/setuptools",
@@ -3576,7 +3634,7 @@
             "https://bugzilla.redhat.com/show_bug.cgi?id=2431959",
             "https://creativecommons.org/licenses/by/4.0/",
             "https://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-2026-24049",
-            "https://errata.almalinux.org/9/ALSA-2026-1939.html",
+            "https://errata.almalinux.org/8/ALSA-2026-2090.html",
             "https://errata.rockylinux.org/RLSA-2026:1939",
             "https://github.com/pypa/wheel",
             "https://github.com/pypa/wheel/commit/7a7d2de96b22a9adf9208afcc9547e1001569fef",
@@ -3703,7 +3761,7 @@
             "https://bugzilla.redhat.com/show_bug.cgi?id=2431959",
             "https://creativecommons.org/licenses/by/4.0/",
             "https://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-2026-24049",
-            "https://errata.almalinux.org/9/ALSA-2026-1939.html",
+            "https://errata.almalinux.org/8/ALSA-2026-2090.html",
             "https://errata.rockylinux.org/RLSA-2026:1939",
             "https://github.com/pypa/wheel",
             "https://github.com/pypa/wheel/commit/7a7d2de96b22a9adf9208afcc9547e1001569fef",

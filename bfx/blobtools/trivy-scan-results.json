@@ -1,7 +1,7 @@
 {
   "tool": "blobtools",
-  "scan_timestamp": "2026-12-01T19:26:12Z",
-  "workflow_run_id": "46720941779",
+  "scan_timestamp": "2027-01-01T09:58:13Z",
+  "workflow_run_id": "53119768448",
   "versions": {
     "1.1.1": {
       "image": "ghcr.io/bundlecore/products/bfx/blobtools:1.1.1",
@@ -307,7 +307,10 @@
           "LastModifiedDate": "2026-06-17T03:02:19.383Z"
         },
         {
-          "VulnerabilityID": "GHSA-6q48-6c7w-9gw2",
+          "VulnerabilityID": "CVE-2026-144304",
+          "VendorIDs": [
+            "GHSA-6q48-6c7w-9gw2"
+          ],
           "PkgName": "certifi",
           "PkgPath": "usr/local/lib/python3.6/site-packages/certifi-2019.9.11-py3.6.egg-info/PKG-INFO",
           "PkgIdentifier": {
@@ -322,35 +325,67 @@
             "DiffID": "sha256:fff2ffd1d2c0ff01e8ff9b513963addf3d1bab4716c9aaa6920677c50ce5e761"
           },
           "SeveritySource": "ghsa",
-          "PrimaryURL": "https://github.com/advisories/GHSA-6q48-6c7w-9gw2",
+          "PrimaryURL": "https://avd.aquasec.com/nvd/cve-2026-144304",
           "DataSource": {
             "ID": "ghsa",
             "Name": "GitHub Security Advisory pip",
             "URL": "https://github.com/advisories?query=type%3Areviewed+ecosystem%3Apip"
           },
-          "Fingerprint": "sha256:ce7d0e9b0f8c2e665c96cb920cf31c7f4783b3e4f91d5d42041e57a81781716a",
-          "Title": "certifi bundles emSign root CAs with compromised intermediate CA keys",
-          "Description": "Certifi versions before 2026.10.18 include the `emSign ECC Root CA - G3` root certificate in their bundled CA store. Eight eMudhra intermediate CA certificates that chain to this root have compromised private keys and the CA has revoked them. \n\nAn attacker with one of the compromised keys can issue valid-looking certificates for any hostname. If the attacker is also on-path, they can intercept or modify TLS traffic from clients that trust the certifi bundle. Examples include `requests`, `urllib3` and `pip`, and the Python.org macOS installer.\n\nCertifi 2026.10.18 removed all emSign roots from the bundle. Certifi 2026.10.19 restored the emSign roots that are not affected. Upgrade to 2026.10.19 or later, and rebuild container images that vendor certifi.",
+          "Fingerprint": "sha256:67730484b60d5777475d61a8466e78fab1ea6194e95f7173754b5ba7ada3186c",
+          "Title": "python-certifi: Certifi: Distrust eMudhra intermediate CA certificates due to security concerns",
+          "Description": "Certifi is a curated collection of Root Certificates for validating the trustworthiness of SSL certificates while verifying the identity of TLS hosts. From 2019.03.09 until 2026.10.18, the certifi root certificate store included emSign root certificates with intermediates revoked after key compromise. An attacker able to intercept network traffic and present a certificate chaining through the compromised hierarchy could impersonate a trusted TLS host, exposing or altering protected communications. This issue is fixed in version 2026.10.18.",
           "Severity": "CRITICAL",
+          "CweIDs": [
+            "CWE-295"
+          ],
           "VendorSeverity": {
-            "ghsa": 4
+            "alma": 4,
+            "ghsa": 4,
+            "redhat": 4,
+            "rocky": 3
           },
           "CVSS": {
             "ghsa": {
               "V40Vector": "CVSS:4.0/AV:N/AC:H/AT:P/PR:N/UI:N/VC:H/VI:H/VA:N/SC:N/SI:N/SA:N",
               "V40Score": 9.1
+            },
+            "redhat": {
+              "V3Vector": "CVSS:3.1/AV:N/AC:H/PR:N/UI:R/S:U/C:H/I:H/A:N",
+              "V3Score": 6.8
             }
           },
           "References": [
-            "https://advisory.echohq.com/cve/GHSA-6q48-6c7w-9gw2",
+            "https://access.redhat.com/errata/RHSA-2026:104711",
+            "https://access.redhat.com/errata/RHSA-2026:104712",
+            "https://access.redhat.com/security/cve/CVE-2026-144304",
+            "https://advisory.echohq.com/cve/CVE-2026-144304",
+            "https://bugzilla.redhat.com/2558237",
+            "https://bugzilla.redhat.com/2563296",
+            "https://bugzilla.redhat.com/2563310",
+            "https://bugzilla.redhat.com/show_bug.cgi?id=2558237",
+            "https://bugzilla.redhat.com/show_bug.cgi?id=2563201",
+            "https://bugzilla.redhat.com/show_bug.cgi?id=2563296",
+            "https://bugzilla.redhat.com/show_bug.cgi?id=2563310",
+            "https://creativecommons.org/licenses/by/4.0/",
+            "https://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-2026-118669",
+            "https://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-2026-144304",
             "https://discuss.python.org/t/information-for-python-users-regarding-emudhra-emsign-ca-certificate-security-incident/109576",
             "https://emudhra.we-have-a-problem.com",
+            "https://emudhra.we-have-a-problem.com/",
+            "https://errata.almalinux.org/10/ALSA-2026-104712.html",
+            "https://errata.rockylinux.org/RLSA-2026:104711",
             "https://github.com/advisories/GHSA-6q48-6c7w-9gw2",
             "https://github.com/certifi/python-certifi",
-            "https://github.com/certifi/python-certifi/security/advisories/GHSA-6q48-6c7w-9gw2"
+            "https://github.com/certifi/python-certifi/commit/5cb238caeeb6c30ec1a7309ad3e16a5aa7b10ce8",
+            "https://github.com/certifi/python-certifi/issues/440",
+            "https://github.com/certifi/python-certifi/pull/437",
+            "https://github.com/certifi/python-certifi/releases/tag/2026.10.18",
+            "https://github.com/certifi/python-certifi/security/advisories/GHSA-6q48-6c7w-9gw2",
+            "https://nvd.nist.gov/vuln/detail/CVE-2026-144304",
+            "https://www.cve.org/CVERecord?id=CVE-2026-144304"
           ],
-          "PublishedDate": "2026-10-20T19:35:05Z",
-          "LastModifiedDate": "2026-10-26T16:02:12Z"
+          "PublishedDate": "2026-12-03T18:17:27.08Z",
+          "LastModifiedDate": "2026-12-18T21:55:18.98Z"
         },
         {
           "VulnerabilityID": "CVE-2023-37920",
@@ -392,7 +427,8 @@
             "nvd": 4,
             "oracle-oval": 2,
             "photon": 4,
-            "redhat": 1
+            "redhat": 1,
+            "rocky": 2
           },
           "CVSS": {
             "ghsa": {
@@ -409,11 +445,17 @@
             }
           },
           "References": [
-            "https://access.redhat.com/errata/RHSA-2023:7753",
+            "https://access.redhat.com/errata/RHSA-2024:0133",
             "https://access.redhat.com/security/cve/CVE-2023-37920",
             "https://bugzilla.redhat.com/2226586",
             "https://bugzilla.redhat.com/2242493",
-            "https://errata.almalinux.org/9/ALSA-2023-7753.html",
+            "https://bugzilla.redhat.com/show_bug.cgi?id=2226586",
+            "https://bugzilla.redhat.com/show_bug.cgi?id=2242493",
+            "https://creativecommons.org/licenses/by/4.0/",
+            "https://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-2023-37920",
+            "https://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-2023-43804",
+            "https://errata.almalinux.org/8/ALSA-2024-0133.html",
+            "https://errata.rockylinux.org/RLSA-2024:0133",
             "https://github.com/certifi/python-certifi",
             "https://github.com/certifi/python-certifi/commit/8fb96ed81f71e7097ed11bc4d9b19afd7ea5c909",
             "https://github.com/certifi/python-certifi/security/advisories/GHSA-xqr8-7jwr-rhp7",
@@ -676,12 +718,17 @@
           },
           "References": [
             "https://access.redhat.com/errata/RHSA-2023:0952",
+            "https://access.redhat.com/errata/RHSA-2024:2987",
             "https://access.redhat.com/security/cve/CVE-2022-40897",
             "https://bugzilla.redhat.com/2158559",
+            "https://bugzilla.redhat.com/2240059",
+            "https://bugzilla.redhat.com/2242493",
+            "https://bugzilla.redhat.com/2249755",
+            "https://bugzilla.redhat.com/2257854",
             "https://bugzilla.redhat.com/show_bug.cgi?id=2158559",
             "https://creativecommons.org/licenses/by/4.0/",
             "https://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-2022-40897",
-            "https://errata.almalinux.org/9/ALSA-2023-0952.html",
+            "https://errata.almalinux.org/8/ALSA-2024-2987.html",
             "https://errata.rockylinux.org/RLSA-2023:0952",
             "https://github.com/pypa/advisory-database/tree/main/vulns/setuptools/PYSEC-2022-43012.yaml",
             "https://github.com/pypa/setuptools",
@@ -745,7 +792,7 @@
             "CWE-94"
           ],
           "VendorSeverity": {
-            "alma": 3,
+            "alma": 2,
             "amazon": 3,
             "azure": 3,
             "bitnami": 3,
@@ -774,14 +821,16 @@
             }
           },
           "References": [
-            "https://access.redhat.com/errata/RHSA-2024:6726",
+            "https://access.redhat.com/errata/RHSA-2024:5534",
+            "https://access.redhat.com/errata/RHSA-2024:6311",
             "https://access.redhat.com/security/cve/CVE-2024-6345",
+            "https://bugzilla.redhat.com/2292788",
             "https://bugzilla.redhat.com/2297771",
             "https://bugzilla.redhat.com/show_bug.cgi?id=2297771",
             "https://creativecommons.org/licenses/by/4.0/",
             "https://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-2024-6345",
-            "https://errata.almalinux.org/9/ALSA-2024-6726.html",
-            "https://errata.rockylinux.org/RLSA-2024:6726",
+            "https://errata.almalinux.org/8/ALSA-2024-6311.html",
+            "https://errata.rockylinux.org/RLSA-2024:5534",
             "https://github.com/advisories/GHSA-cx63-2mw6-8hw5",
             "https://github.com/pypa/setuptools",
             "https://github.com/pypa/setuptools/commit/88807c7062788254f654ea8c03427adc859321f0",
@@ -862,14 +911,15 @@
           },
           "References": [
             "https://access.redhat.com/errata/RHSA-2025:10407",
-            "https://access.redhat.com/errata/RHSA-2025:13578",
+            "https://access.redhat.com/errata/RHSA-2025:14900",
             "https://access.redhat.com/security/cve/CVE-2025-47273",
             "https://advisory.echohq.com/cve/CVE-2025-47273",
             "https://bugzilla.redhat.com/2366982",
+            "https://bugzilla.redhat.com/2384043",
             "https://bugzilla.redhat.com/show_bug.cgi?id=2366982",
             "https://creativecommons.org/licenses/by/4.0/",
             "https://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-2025-47273",
-            "https://errata.almalinux.org/9/ALSA-2025-13578.html",
+            "https://errata.almalinux.org/8/ALSA-2025-14900.html",
             "https://errata.rockylinux.org/RLSA-2025:10407",
             "https://github.com/pypa/advisory-database/tree/main/vulns/setuptools/PYSEC-2025-49.yaml",
             "https://github.com/pypa/setuptools",
@@ -943,12 +993,13 @@
           },
           "References": [
             "https://access.redhat.com/errata/RHSA-2024:10590",
+            "https://access.redhat.com/errata/RHSA-2025:2872",
             "https://access.redhat.com/security/cve/CVE-2024-52804",
             "https://bugzilla.redhat.com/2328045",
             "https://bugzilla.redhat.com/show_bug.cgi?id=2328045",
             "https://creativecommons.org/licenses/by/4.0/",
             "https://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-2024-52804",
-            "https://errata.almalinux.org/9/ALSA-2024-10590.html",
+            "https://errata.almalinux.org/8/ALSA-2025-2872.html",
             "https://errata.rockylinux.org/RLSA-2024:10590",
             "https://github.com/advisories/GHSA-7pwv-g7hj-39pr",
             "https://github.com/tornadoweb/tornado",
@@ -1018,12 +1069,14 @@
           },
           "References": [
             "https://access.redhat.com/errata/RHSA-2025:8136",
+            "https://access.redhat.com/errata/RHSA-2025:8254",
             "https://access.redhat.com/security/cve/CVE-2025-47287",
+            "https://bugzilla.redhat.com/2364966",
             "https://bugzilla.redhat.com/2366703",
             "https://bugzilla.redhat.com/show_bug.cgi?id=2366703",
             "https://creativecommons.org/licenses/by/4.0/",
             "https://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-2025-47287",
-            "https://errata.almalinux.org/9/ALSA-2025-8136.html",
+            "https://errata.almalinux.org/8/ALSA-2025-8254.html",
             "https://errata.rockylinux.org/RLSA-2025:8136",
             "https://github.com/tornadoweb/tornado",
             "https://github.com/tornadoweb/tornado/commit/b39b892bf78fe8fea01dd45199aa88307e7162f3",
@@ -1242,16 +1295,16 @@
           },
           "References": [
             "https://access.redhat.com/errata/RHSA-2026:19189",
+            "https://access.redhat.com/errata/RHSA-2026:8093",
             "https://access.redhat.com/security/cve/CVE-2026-31958",
             "https://advisory.echohq.com/cve/CVE-2026-31958",
             "https://bugzilla.redhat.com/2446765",
-            "https://bugzilla.redhat.com/2454716",
             "https://bugzilla.redhat.com/show_bug.cgi?id=2446765",
             "https://bugzilla.redhat.com/show_bug.cgi?id=2454716",
             "https://creativecommons.org/licenses/by/4.0/",
             "https://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-2026-31958",
             "https://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-2026-35536",
-            "https://errata.almalinux.org/9/ALSA-2026-19189.html",
+            "https://errata.almalinux.org/8/ALSA-2026-8093.html",
             "https://errata.rockylinux.org/RLSA-2026:19189",
             "https://github.com/pypa/advisory-database/tree/main/vulns/tornado/PYSEC-2026-140.yaml",
             "https://github.com/tornadoweb/tornado",
@@ -1327,6 +1380,7 @@
             }
           },
           "References": [
+            "https://access.redhat.com/errata/RHSA-2026:19034",
             "https://access.redhat.com/errata/RHSA-2026:19189",
             "https://access.redhat.com/security/cve/CVE-2026-35536",
             "https://advisory.echohq.com/cve/CVE-2026-35536",
@@ -1337,7 +1391,7 @@
             "https://creativecommons.org/licenses/by/4.0/",
             "https://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-2026-31958",
             "https://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-2026-35536",
-            "https://errata.almalinux.org/9/ALSA-2026-19189.html",
+            "https://errata.almalinux.org/10/ALSA-2026-19034.html",
             "https://errata.rockylinux.org/RLSA-2026:19189",
             "https://github.com/tornadoweb/tornado",
             "https://github.com/tornadoweb/tornado/releases/tag/v6.5.5",
@@ -1406,13 +1460,16 @@
           },
           "References": [
             "https://access.redhat.com/errata/RHSA-2026:67146",
+            "https://access.redhat.com/errata/RHSA-2026:67147",
             "https://access.redhat.com/security/cve/CVE-2026-49853",
             "https://bugzilla.redhat.com/show_bug.cgi?id=2500672",
             "https://bugzilla.redhat.com/show_bug.cgi?id=2500686",
             "https://creativecommons.org/licenses/by/4.0/",
             "https://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-2026-49853",
             "https://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-2026-49855",
-            "https://errata.almalinux.org/9/ALSA-2026-67146.html",
+            "https://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-2026-82397",
+            "https://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-2026-91990",
+            "https://errata.almalinux.org/10/ALSA-2026-67147.html",
             "https://errata.rockylinux.org/RLSA-2026:67146",
             "https://github.com/tornadoweb/tornado",
             "https://github.com/tornadoweb/tornado/commit/aba2569f7ed7a6bdbef816658fb6b7182531b751",
@@ -1466,7 +1523,8 @@
             "oracle-oval": 3,
             "photon": 3,
             "redhat": 3,
-            "rocky": 3
+            "rocky": 3,
+            "ubuntu": 2
           },
           "CVSS": {
             "ghsa": {
@@ -1480,13 +1538,16 @@
           },
           "References": [
             "https://access.redhat.com/errata/RHSA-2026:67146",
+            "https://access.redhat.com/errata/RHSA-2026:67147",
             "https://access.redhat.com/security/cve/CVE-2026-49855",
             "https://bugzilla.redhat.com/show_bug.cgi?id=2500672",
             "https://bugzilla.redhat.com/show_bug.cgi?id=2500686",
             "https://creativecommons.org/licenses/by/4.0/",
             "https://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-2026-49853",
             "https://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-2026-49855",
-            "https://errata.almalinux.org/9/ALSA-2026-67146.html",
+            "https://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-2026-82397",
+            "https://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-2026-91990",
+            "https://errata.almalinux.org/10/ALSA-2026-67147.html",
             "https://errata.rockylinux.org/RLSA-2026:67146",
             "https://github.com/tornadoweb/tornado",
             "https://github.com/tornadoweb/tornado/commit/ff808b33adc52d89a549376a5e3628e92abbc8ff",
@@ -1540,6 +1601,7 @@
             "oracle-oval": 3,
             "photon": 3,
             "redhat": 3,
+            "rocky": 3,
             "ubuntu": 2
           },
           "CVSS": {
@@ -1554,8 +1616,19 @@
           },
           "References": [
             "https://access.redhat.com/errata/RHSA-2026:67146",
+            "https://access.redhat.com/errata/RHSA-2026:84798",
             "https://access.redhat.com/security/cve/CVE-2026-82397",
-            "https://errata.almalinux.org/9/ALSA-2026-67146.html",
+            "https://bugzilla.redhat.com/2526562",
+            "https://bugzilla.redhat.com/2533918",
+            "https://bugzilla.redhat.com/show_bug.cgi?id=2500672",
+            "https://bugzilla.redhat.com/show_bug.cgi?id=2500686",
+            "https://creativecommons.org/licenses/by/4.0/",
+            "https://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-2026-49853",
+            "https://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-2026-49855",
+            "https://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-2026-82397",
+            "https://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-2026-91990",
+            "https://errata.almalinux.org/8/ALSA-2026-84798.html",
+            "https://errata.rockylinux.org/RLSA-2026:67146",
             "https://github.com/tornadoweb/tornado",
             "https://github.com/tornadoweb/tornado/commit/8d6363ed7b69d5f0da806efe34d256627a2191de",
             "https://github.com/tornadoweb/tornado/pull/3704",
